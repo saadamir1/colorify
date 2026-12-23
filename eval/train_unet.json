@@ -1,0 +1,60 @@
+{
+  "weights": "D:\\MYAPPS\\uni-portfolio\\colorify\\models\\lab_unet.pt",
+  "device": "cuda",
+  "n_train": 1600,
+  "epochs": 12,
+  "size": 128,
+  "history": [
+    {
+      "epoch": 1,
+      "ce": 5.2658
+    },
+    {
+      "epoch": 2,
+      "ce": 4.8607
+    },
+    {
+      "epoch": 3,
+      "ce": 4.5576
+    },
+    {
+      "epoch": 4,
+      "ce": 4.3293
+    },
+    {
+      "epoch": 5,
+      "ce": 4.183
+    },
+    {
+      "epoch": 6,
+      "ce": 4.0956
+    },
+    {
+      "epoch": 7,
+      "ce": 4.0338
+    },
+    {
+      "epoch": 8,
+      "ce": 3.9802
+    },
+    {
+      "epoch": 9,
+      "ce": 3.9594
+    },
+    {
+      "epoch": 10,
+      "ce": 3.9126
+    },
+    {
+      "epoch": 11,
+      "ce": 3.9066
+    },
+    {
+      "epoch": 12,
+      "ce": 3.86
+    }
+  ],
+  "source": "COCO val2017 subset, Lab U-Net classifying ab bins from L",
+  "decode": "annealed mean over 16x16 ab bins",
+  "class_weights": "inverse sqrt frequency so rare colors are not ignored"
+}

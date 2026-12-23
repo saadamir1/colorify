@@ -12,3 +12,13 @@
 - Wikimedia 640px thumbs returned HTTP 400. Switched to 500px standard size.
 - `python -m colorify.cli eval`: n=4, mean PSNR 15.6107, mean SSIM 0.7396.
 - `pytest -q`: 3 passed.
+
+## 23 Dec 2026 — train + Zhang
+
+- COCO val subset: 2,000 images from HF `vikhyatk/coco-val` into `data/raw/coco_val`. Not committed.
+- Zhang caffemodel downloaded to `models/zhang/` (128,946,764 bytes). Not committed.
+- OpenCV 5.1 cannot load Caffe. Installed `opencv-python-headless` 4.14 in the uni venv.
+- Regression U-Net collapsed toward gray. Retrained as 16x16 ab-bin classifier, 12 epochs, 1,600 images.
+- `python -m colorify.cli eval --coco-n 200`: public Zhang PSNR/SSIM 21.7984 / 0.9352. U-Net 15.4388 / 0.7290. Gray-copy 15.6107 / 0.7396.
+- COCO holdout n=200: gray 25.968 / 0.9445, U-Net 21.4635 / 0.9280, Zhang 22.4934 / 0.9327.
+- `pytest -q`: 4 passed.

@@ -1,29 +1,3118 @@
 {
-  "method": "gray-copy baseline: copy L into R, G, and B",
-  "n": 4,
-  "mean_psnr": 15.6107,
-  "mean_ssim": 0.7396,
-  "images": [
-    {
-      "image": "fronalpstock.jpg",
-      "psnr": 18.7909,
-      "ssim": 0.9228
+  "public_photos": {
+    "gray_copy": {
+      "method": "gray-copy: copy L into R, G, and B",
+      "n": 4,
+      "mean_psnr": 15.6107,
+      "mean_ssim": 0.7396,
+      "images": [
+        {
+          "image": "fronalpstock.jpg",
+          "psnr": 18.7909,
+          "ssim": 0.9228
+        },
+        {
+          "image": "eiffel.jpg",
+          "psnr": 18.9503,
+          "ssim": 0.8433
+        },
+        {
+          "image": "sunflower.jpg",
+          "psnr": 11.983,
+          "ssim": 0.4688
+        },
+        {
+          "image": "oranges.jpg",
+          "psnr": 12.7187,
+          "ssim": 0.7234
+        }
+      ]
     },
-    {
-      "image": "eiffel.jpg",
-      "psnr": 18.9503,
-      "ssim": 0.8433
+    "lab_unet": {
+      "method": "Lab U-Net trained on COCO",
+      "n": 4,
+      "mean_psnr": 15.4388,
+      "mean_ssim": 0.729,
+      "images": [
+        {
+          "image": "fronalpstock.jpg",
+          "psnr": 18.9104,
+          "ssim": 0.9107
+        },
+        {
+          "image": "eiffel.jpg",
+          "psnr": 18.6635,
+          "ssim": 0.8226
+        },
+        {
+          "image": "sunflower.jpg",
+          "psnr": 11.5754,
+          "ssim": 0.4595
+        },
+        {
+          "image": "oranges.jpg",
+          "psnr": 12.6061,
+          "ssim": 0.7233
+        }
+      ]
     },
-    {
-      "image": "sunflower.jpg",
-      "psnr": 11.983,
-      "ssim": 0.4688
-    },
-    {
-      "image": "oranges.jpg",
-      "psnr": 12.7187,
-      "ssim": 0.7234
+    "zhang_dnn": {
+      "method": "Zhang 2016 colorizer via OpenCV DNN",
+      "n": 4,
+      "mean_psnr": 21.7984,
+      "mean_ssim": 0.9352,
+      "images": [
+        {
+          "image": "fronalpstock.jpg",
+          "psnr": 22.156,
+          "ssim": 0.9406
+        },
+        {
+          "image": "eiffel.jpg",
+          "psnr": 22.9788,
+          "ssim": 0.9575
+        },
+        {
+          "image": "sunflower.jpg",
+          "psnr": 19.0954,
+          "ssim": 0.9162
+        },
+        {
+          "image": "oranges.jpg",
+          "psnr": 22.9636,
+          "ssim": 0.9267
+        }
+      ]
     }
-  ],
-  "note": "This is a measured floor on public photos. Notebook U-Net / Pix2Pix scores stay separate."
+  },
+  "coco_holdout": {
+    "n": 200,
+    "methods": {
+      "gray_copy": {
+        "method": "gray-copy",
+        "n": 200,
+        "mean_psnr": 25.968,
+        "mean_ssim": 0.9445,
+        "images": [
+          {
+            "image": "01600.jpg",
+            "psnr": 16.4085,
+            "ssim": 0.9252
+          },
+          {
+            "image": "01601.jpg",
+            "psnr": 23.3093,
+            "ssim": 0.9541
+          },
+          {
+            "image": "01602.jpg",
+            "psnr": 20.3107,
+            "ssim": 0.9615
+          },
+          {
+            "image": "01603.jpg",
+            "psnr": 24.2261,
+            "ssim": 0.9666
+          },
+          {
+            "image": "01604.jpg",
+            "psnr": 20.563,
+            "ssim": 0.9731
+          },
+          {
+            "image": "01605.jpg",
+            "psnr": 29.3601,
+            "ssim": 0.989
+          },
+          {
+            "image": "01606.jpg",
+            "psnr": 16.7382,
+            "ssim": 0.865
+          },
+          {
+            "image": "01607.jpg",
+            "psnr": 27.4696,
+            "ssim": 0.9788
+          },
+          {
+            "image": "01608.jpg",
+            "psnr": 30.0797,
+            "ssim": 0.9956
+          },
+          {
+            "image": "01609.jpg",
+            "psnr": 30.0788,
+            "ssim": 0.9952
+          },
+          {
+            "image": "01610.jpg",
+            "psnr": 22.8063,
+            "ssim": 0.9712
+          },
+          {
+            "image": "01611.jpg",
+            "psnr": 20.4649,
+            "ssim": 0.9247
+          },
+          {
+            "image": "01612.jpg",
+            "psnr": 23.5067,
+            "ssim": 0.9481
+          },
+          {
+            "image": "01613.jpg",
+            "psnr": 23.3407,
+            "ssim": 0.9505
+          },
+          {
+            "image": "01614.jpg",
+            "psnr": 18.943,
+            "ssim": 0.8948
+          },
+          {
+            "image": "01615.jpg",
+            "psnr": 23.6021,
+            "ssim": 0.9359
+          },
+          {
+            "image": "01616.jpg",
+            "psnr": 19.6306,
+            "ssim": 0.9542
+          },
+          {
+            "image": "01617.jpg",
+            "psnr": 48.5617,
+            "ssim": 0.9999
+          },
+          {
+            "image": "01618.jpg",
+            "psnr": 33.5572,
+            "ssim": 0.9986
+          },
+          {
+            "image": "01619.jpg",
+            "psnr": 21.2533,
+            "ssim": 0.9709
+          },
+          {
+            "image": "01620.jpg",
+            "psnr": 24.7478,
+            "ssim": 0.9354
+          },
+          {
+            "image": "01621.jpg",
+            "psnr": 23.7179,
+            "ssim": 0.9808
+          },
+          {
+            "image": "01622.jpg",
+            "psnr": 21.16,
+            "ssim": 0.9571
+          },
+          {
+            "image": "01623.jpg",
+            "psnr": 22.9471,
+            "ssim": 0.9622
+          },
+          {
+            "image": "01624.jpg",
+            "psnr": 29.1164,
+            "ssim": 0.9941
+          },
+          {
+            "image": "01625.jpg",
+            "psnr": 26.2956,
+            "ssim": 0.9787
+          },
+          {
+            "image": "01626.jpg",
+            "psnr": 99.0,
+            "ssim": 1.0
+          },
+          {
+            "image": "01627.jpg",
+            "psnr": 33.3051,
+            "ssim": 0.996
+          },
+          {
+            "image": "01628.jpg",
+            "psnr": 15.8641,
+            "ssim": 0.7866
+          },
+          {
+            "image": "01629.jpg",
+            "psnr": 34.8776,
+            "ssim": 0.9992
+          },
+          {
+            "image": "01630.jpg",
+            "psnr": 23.2979,
+            "ssim": 0.9506
+          },
+          {
+            "image": "01631.jpg",
+            "psnr": 21.7816,
+            "ssim": 0.9394
+          },
+          {
+            "image": "01632.jpg",
+            "psnr": 22.4316,
+            "ssim": 0.9606
+          },
+          {
+            "image": "01633.jpg",
+            "psnr": 24.338,
+            "ssim": 0.9806
+          },
+          {
+            "image": "01634.jpg",
+            "psnr": 21.0188,
+            "ssim": 0.9464
+          },
+          {
+            "image": "01635.jpg",
+            "psnr": 26.3247,
+            "ssim": 0.9757
+          },
+          {
+            "image": "01636.jpg",
+            "psnr": 16.6474,
+            "ssim": 0.8335
+          },
+          {
+            "image": "01637.jpg",
+            "psnr": 20.3073,
+            "ssim": 0.9416
+          },
+          {
+            "image": "01638.jpg",
+            "psnr": 19.0872,
+            "ssim": 0.9237
+          },
+          {
+            "image": "01639.jpg",
+            "psnr": 99.0,
+            "ssim": 1.0
+          },
+          {
+            "image": "01640.jpg",
+            "psnr": 20.0206,
+            "ssim": 0.9129
+          },
+          {
+            "image": "01641.jpg",
+            "psnr": 24.6691,
+            "ssim": 0.9843
+          },
+          {
+            "image": "01642.jpg",
+            "psnr": 21.1709,
+            "ssim": 0.9445
+          },
+          {
+            "image": "01643.jpg",
+            "psnr": 22.6488,
+            "ssim": 0.9837
+          },
+          {
+            "image": "01644.jpg",
+            "psnr": 29.6172,
+            "ssim": 0.9836
+          },
+          {
+            "image": "01645.jpg",
+            "psnr": 23.2601,
+            "ssim": 0.9429
+          },
+          {
+            "image": "01646.jpg",
+            "psnr": 23.4944,
+            "ssim": 0.9792
+          },
+          {
+            "image": "01647.jpg",
+            "psnr": 18.6593,
+            "ssim": 0.9277
+          },
+          {
+            "image": "01648.jpg",
+            "psnr": 99.0,
+            "ssim": 1.0
+          },
+          {
+            "image": "01649.jpg",
+            "psnr": 19.8156,
+            "ssim": 0.9127
+          },
+          {
+            "image": "01650.jpg",
+            "psnr": 18.3869,
+            "ssim": 0.8983
+          },
+          {
+            "image": "01651.jpg",
+            "psnr": 27.9688,
+            "ssim": 0.9673
+          },
+          {
+            "image": "01652.jpg",
+            "psnr": 29.2011,
+            "ssim": 0.992
+          },
+          {
+            "image": "01653.jpg",
+            "psnr": 25.1182,
+            "ssim": 0.9815
+          },
+          {
+            "image": "01654.jpg",
+            "psnr": 21.1409,
+            "ssim": 0.9684
+          },
+          {
+            "image": "01655.jpg",
+            "psnr": 30.6022,
+            "ssim": 0.9973
+          },
+          {
+            "image": "01656.jpg",
+            "psnr": 17.613,
+            "ssim": 0.7828
+          },
+          {
+            "image": "01657.jpg",
+            "psnr": 24.8846,
+            "ssim": 0.9728
+          },
+          {
+            "image": "01658.jpg",
+            "psnr": 25.0714,
+            "ssim": 0.9865
+          },
+          {
+            "image": "01659.jpg",
+            "psnr": 31.3845,
+            "ssim": 0.995
+          },
+          {
+            "image": "01660.jpg",
+            "psnr": 21.7305,
+            "ssim": 0.9202
+          },
+          {
+            "image": "01661.jpg",
+            "psnr": 23.008,
+            "ssim": 0.9794
+          },
+          {
+            "image": "01662.jpg",
+            "psnr": 21.4716,
+            "ssim": 0.9549
+          },
+          {
+            "image": "01663.jpg",
+            "psnr": 99.0,
+            "ssim": 1.0
+          },
+          {
+            "image": "01664.jpg",
+            "psnr": 23.2496,
+            "ssim": 0.95
+          },
+          {
+            "image": "01665.jpg",
+            "psnr": 22.9394,
+            "ssim": 0.9638
+          },
+          {
+            "image": "01666.jpg",
+            "psnr": 21.7419,
+            "ssim": 0.943
+          },
+          {
+            "image": "01667.jpg",
+            "psnr": 28.0821,
+            "ssim": 0.9915
+          },
+          {
+            "image": "01668.jpg",
+            "psnr": 27.77,
+            "ssim": 0.9878
+          },
+          {
+            "image": "01669.jpg",
+            "psnr": 26.3908,
+            "ssim": 0.9931
+          },
+          {
+            "image": "01670.jpg",
+            "psnr": 23.5516,
+            "ssim": 0.967
+          },
+          {
+            "image": "01671.jpg",
+            "psnr": 21.46,
+            "ssim": 0.9502
+          },
+          {
+            "image": "01672.jpg",
+            "psnr": 21.9708,
+            "ssim": 0.9656
+          },
+          {
+            "image": "01673.jpg",
+            "psnr": 30.8922,
+            "ssim": 0.9929
+          },
+          {
+            "image": "01674.jpg",
+            "psnr": 17.2784,
+            "ssim": 0.8651
+          },
+          {
+            "image": "01675.jpg",
+            "psnr": 28.5571,
+            "ssim": 0.9802
+          },
+          {
+            "image": "01676.jpg",
+            "psnr": 20.2861,
+            "ssim": 0.9517
+          },
+          {
+            "image": "01677.jpg",
+            "psnr": 23.912,
+            "ssim": 0.9669
+          },
+          {
+            "image": "01678.jpg",
+            "psnr": 18.9538,
+            "ssim": 0.8991
+          },
+          {
+            "image": "01679.jpg",
+            "psnr": 20.4743,
+            "ssim": 0.9684
+          },
+          {
+            "image": "01680.jpg",
+            "psnr": 26.7433,
+            "ssim": 0.9881
+          },
+          {
+            "image": "01681.jpg",
+            "psnr": 23.4463,
+            "ssim": 0.959
+          },
+          {
+            "image": "01682.jpg",
+            "psnr": 20.5524,
+            "ssim": 0.9371
+          },
+          {
+            "image": "01683.jpg",
+            "psnr": 22.063,
+            "ssim": 0.9792
+          },
+          {
+            "image": "01684.jpg",
+            "psnr": 21.7335,
+            "ssim": 0.9579
+          },
+          {
+            "image": "01685.jpg",
+            "psnr": 21.8261,
+            "ssim": 0.9689
+          },
+          {
+            "image": "01686.jpg",
+            "psnr": 17.6405,
+            "ssim": 0.8047
+          },
+          {
+            "image": "01687.jpg",
+            "psnr": 27.5476,
+            "ssim": 0.9885
+          },
+          {
+            "image": "01688.jpg",
+            "psnr": 19.876,
+            "ssim": 0.9225
+          },
+          {
+            "image": "01689.jpg",
+            "psnr": 26.2149,
+            "ssim": 0.9881
+          },
+          {
+            "image": "01690.jpg",
+            "psnr": 19.7867,
+            "ssim": 0.9272
+          },
+          {
+            "image": "01691.jpg",
+            "psnr": 28.6483,
+            "ssim": 0.9909
+          },
+          {
+            "image": "01692.jpg",
+            "psnr": 29.9083,
+            "ssim": 0.9961
+          },
+          {
+            "image": "01693.jpg",
+            "psnr": 32.4359,
+            "ssim": 0.9967
+          },
+          {
+            "image": "01694.jpg",
+            "psnr": 23.3477,
+            "ssim": 0.9536
+          },
+          {
+            "image": "01695.jpg",
+            "psnr": 14.1697,
+            "ssim": 0.8106
+          },
+          {
+            "image": "01696.jpg",
+            "psnr": 14.3395,
+            "ssim": 0.8198
+          },
+          {
+            "image": "01697.jpg",
+            "psnr": 24.4507,
+            "ssim": 0.9715
+          },
+          {
+            "image": "01698.jpg",
+            "psnr": 21.1521,
+            "ssim": 0.9681
+          },
+          {
+            "image": "01699.jpg",
+            "psnr": 31.3378,
+            "ssim": 0.9951
+          },
+          {
+            "image": "01700.jpg",
+            "psnr": 24.7461,
+            "ssim": 0.9841
+          },
+          {
+            "image": "01701.jpg",
+            "psnr": 26.1474,
+            "ssim": 0.98
+          },
+          {
+            "image": "01702.jpg",
+            "psnr": 28.3269,
+            "ssim": 0.992
+          },
+          {
+            "image": "01703.jpg",
+            "psnr": 20.338,
+            "ssim": 0.9247
+          },
+          {
+            "image": "01704.jpg",
+            "psnr": 16.4743,
+            "ssim": 0.7365
+          },
+          {
+            "image": "01705.jpg",
+            "psnr": 21.8307,
+            "ssim": 0.9609
+          },
+          {
+            "image": "01706.jpg",
+            "psnr": 21.5,
+            "ssim": 0.9638
+          },
+          {
+            "image": "01707.jpg",
+            "psnr": 21.7762,
+            "ssim": 0.9301
+          },
+          {
+            "image": "01708.jpg",
+            "psnr": 21.5223,
+            "ssim": 0.8593
+          },
+          {
+            "image": "01709.jpg",
+            "psnr": 27.3337,
+            "ssim": 0.9961
+          },
+          {
+            "image": "01710.jpg",
+            "psnr": 19.4753,
+            "ssim": 0.9223
+          },
+          {
+            "image": "01711.jpg",
+            "psnr": 99.0,
+            "ssim": 1.0
+          },
+          {
+            "image": "01712.jpg",
+            "psnr": 24.1487,
+            "ssim": 0.9824
+          },
+          {
+            "image": "01713.jpg",
+            "psnr": 20.4576,
+            "ssim": 0.9307
+          },
+          {
+            "image": "01714.jpg",
+            "psnr": 23.2073,
+            "ssim": 0.9813
+          },
+          {
+            "image": "01715.jpg",
+            "psnr": 14.7833,
+            "ssim": 0.6971
+          },
+          {
+            "image": "01716.jpg",
+            "psnr": 25.564,
+            "ssim": 0.9925
+          },
+          {
+            "image": "01717.jpg",
+            "psnr": 26.8,
+            "ssim": 0.995
+          },
+          {
+            "image": "01718.jpg",
+            "psnr": 18.6121,
+            "ssim": 0.8915
+          },
+          {
+            "image": "01719.jpg",
+            "psnr": 14.3855,
+            "ssim": 0.8822
+          },
+          {
+            "image": "01720.jpg",
+            "psnr": 15.7953,
+            "ssim": 0.8491
+          },
+          {
+            "image": "01721.jpg",
+            "psnr": 17.9532,
+            "ssim": 0.7896
+          },
+          {
+            "image": "01722.jpg",
+            "psnr": 16.5276,
+            "ssim": 0.8325
+          },
+          {
+            "image": "01723.jpg",
+            "psnr": 18.4116,
+            "ssim": 0.9193
+          },
+          {
+            "image": "01724.jpg",
+            "psnr": 32.5024,
+            "ssim": 0.9977
+          },
+          {
+            "image": "01725.jpg",
+            "psnr": 30.8699,
+            "ssim": 0.9946
+          },
+          {
+            "image": "01726.jpg",
+            "psnr": 26.4466,
+            "ssim": 0.9777
+          },
+          {
+            "image": "01727.jpg",
+            "psnr": 32.4707,
+            "ssim": 0.9987
+          },
+          {
+            "image": "01728.jpg",
+            "psnr": 23.8758,
+            "ssim": 0.9684
+          },
+          {
+            "image": "01729.jpg",
+            "psnr": 21.5014,
+            "ssim": 0.9798
+          },
+          {
+            "image": "01730.jpg",
+            "psnr": 22.4711,
+            "ssim": 0.9555
+          },
+          {
+            "image": "01731.jpg",
+            "psnr": 17.9382,
+            "ssim": 0.8722
+          },
+          {
+            "image": "01732.jpg",
+            "psnr": 30.245,
+            "ssim": 0.9963
+          },
+          {
+            "image": "01733.jpg",
+            "psnr": 25.1562,
+            "ssim": 0.9914
+          },
+          {
+            "image": "01734.jpg",
+            "psnr": 20.19,
+            "ssim": 0.921
+          },
+          {
+            "image": "01735.jpg",
+            "psnr": 23.32,
+            "ssim": 0.9766
+          },
+          {
+            "image": "01736.jpg",
+            "psnr": 26.9494,
+            "ssim": 0.9905
+          },
+          {
+            "image": "01737.jpg",
+            "psnr": 39.2061,
+            "ssim": 0.9997
+          },
+          {
+            "image": "01738.jpg",
+            "psnr": 17.5056,
+            "ssim": 0.9035
+          },
+          {
+            "image": "01739.jpg",
+            "psnr": 24.0537,
+            "ssim": 0.9736
+          },
+          {
+            "image": "01740.jpg",
+            "psnr": 21.591,
+            "ssim": 0.9569
+          },
+          {
+            "image": "01741.jpg",
+            "psnr": 28.6191,
+            "ssim": 0.9829
+          },
+          {
+            "image": "01742.jpg",
+            "psnr": 21.865,
+            "ssim": 0.9554
+          },
+          {
+            "image": "01743.jpg",
+            "psnr": 25.755,
+            "ssim": 0.9666
+          },
+          {
+            "image": "01744.jpg",
+            "psnr": 25.6448,
+            "ssim": 0.9866
+          },
+          {
+            "image": "01745.jpg",
+            "psnr": 21.1798,
+            "ssim": 0.9689
+          },
+          {
+            "image": "01746.jpg",
+            "psnr": 22.51,
+            "ssim": 0.9738
+          },
+          {
+            "image": "01747.jpg",
+            "psnr": 20.2471,
+            "ssim": 0.9466
+          },
+          {
+            "image": "01748.jpg",
+            "psnr": 19.3774,
+            "ssim": 0.9439
+          },
+          {
+            "image": "01749.jpg",
+            "psnr": 24.473,
+            "ssim": 0.9824
+          },
+          {
+            "image": "01750.jpg",
+            "psnr": 15.6176,
+            "ssim": 0.9034
+          },
+          {
+            "image": "01751.jpg",
+            "psnr": 99.0,
+            "ssim": 1.0
+          },
+          {
+            "image": "01752.jpg",
+            "psnr": 22.8952,
+            "ssim": 0.9635
+          },
+          {
+            "image": "01753.jpg",
+            "psnr": 22.1276,
+            "ssim": 0.9533
+          },
+          {
+            "image": "01754.jpg",
+            "psnr": 25.6719,
+            "ssim": 0.9847
+          },
+          {
+            "image": "01755.jpg",
+            "psnr": 19.7825,
+            "ssim": 0.9192
+          },
+          {
+            "image": "01756.jpg",
+            "psnr": 18.4616,
+            "ssim": 0.8789
+          },
+          {
+            "image": "01757.jpg",
+            "psnr": 21.4421,
+            "ssim": 0.9644
+          },
+          {
+            "image": "01758.jpg",
+            "psnr": 17.3637,
+            "ssim": 0.8623
+          },
+          {
+            "image": "01759.jpg",
+            "psnr": 24.4902,
+            "ssim": 0.9776
+          },
+          {
+            "image": "01760.jpg",
+            "psnr": 15.9479,
+            "ssim": 0.8969
+          },
+          {
+            "image": "01761.jpg",
+            "psnr": 30.4502,
+            "ssim": 0.9965
+          },
+          {
+            "image": "01762.jpg",
+            "psnr": 13.196,
+            "ssim": 0.5834
+          },
+          {
+            "image": "01763.jpg",
+            "psnr": 15.4864,
+            "ssim": 0.7922
+          },
+          {
+            "image": "01764.jpg",
+            "psnr": 12.7574,
+            "ssim": 0.7463
+          },
+          {
+            "image": "01765.jpg",
+            "psnr": 20.655,
+            "ssim": 0.9242
+          },
+          {
+            "image": "01766.jpg",
+            "psnr": 19.2975,
+            "ssim": 0.8788
+          },
+          {
+            "image": "01767.jpg",
+            "psnr": 23.5759,
+            "ssim": 0.9901
+          },
+          {
+            "image": "01768.jpg",
+            "psnr": 47.9265,
+            "ssim": 0.9999
+          },
+          {
+            "image": "01769.jpg",
+            "psnr": 24.3806,
+            "ssim": 0.9728
+          },
+          {
+            "image": "01770.jpg",
+            "psnr": 23.7633,
+            "ssim": 0.9813
+          },
+          {
+            "image": "01771.jpg",
+            "psnr": 23.2338,
+            "ssim": 0.9601
+          },
+          {
+            "image": "01772.jpg",
+            "psnr": 19.9787,
+            "ssim": 0.9276
+          },
+          {
+            "image": "01773.jpg",
+            "psnr": 15.4588,
+            "ssim": 0.8792
+          },
+          {
+            "image": "01774.jpg",
+            "psnr": 33.0488,
+            "ssim": 0.9943
+          },
+          {
+            "image": "01775.jpg",
+            "psnr": 35.1992,
+            "ssim": 0.986
+          },
+          {
+            "image": "01776.jpg",
+            "psnr": 34.9927,
+            "ssim": 0.9855
+          },
+          {
+            "image": "01777.jpg",
+            "psnr": 27.2712,
+            "ssim": 0.9898
+          },
+          {
+            "image": "01778.jpg",
+            "psnr": 25.7146,
+            "ssim": 0.9838
+          },
+          {
+            "image": "01779.jpg",
+            "psnr": 99.0,
+            "ssim": 1.0
+          },
+          {
+            "image": "01780.jpg",
+            "psnr": 14.5149,
+            "ssim": 0.7099
+          },
+          {
+            "image": "01781.jpg",
+            "psnr": 22.1447,
+            "ssim": 0.9715
+          },
+          {
+            "image": "01782.jpg",
+            "psnr": 30.0734,
+            "ssim": 0.9714
+          },
+          {
+            "image": "01783.jpg",
+            "psnr": 16.7523,
+            "ssim": 0.9215
+          },
+          {
+            "image": "01784.jpg",
+            "psnr": 23.3878,
+            "ssim": 0.9543
+          },
+          {
+            "image": "01785.jpg",
+            "psnr": 21.0101,
+            "ssim": 0.9265
+          },
+          {
+            "image": "01786.jpg",
+            "psnr": 23.3668,
+            "ssim": 0.9557
+          },
+          {
+            "image": "01787.jpg",
+            "psnr": 22.6776,
+            "ssim": 0.9846
+          },
+          {
+            "image": "01788.jpg",
+            "psnr": 18.003,
+            "ssim": 0.9502
+          },
+          {
+            "image": "01789.jpg",
+            "psnr": 21.7112,
+            "ssim": 0.9578
+          },
+          {
+            "image": "01790.jpg",
+            "psnr": 20.1683,
+            "ssim": 0.9532
+          },
+          {
+            "image": "01791.jpg",
+            "psnr": 19.166,
+            "ssim": 0.9349
+          },
+          {
+            "image": "01792.jpg",
+            "psnr": 26.1689,
+            "ssim": 0.9858
+          },
+          {
+            "image": "01793.jpg",
+            "psnr": 18.9301,
+            "ssim": 0.8227
+          },
+          {
+            "image": "01794.jpg",
+            "psnr": 25.1382,
+            "ssim": 0.9742
+          },
+          {
+            "image": "01795.jpg",
+            "psnr": 19.9987,
+            "ssim": 0.9512
+          },
+          {
+            "image": "01796.jpg",
+            "psnr": 22.6439,
+            "ssim": 0.9703
+          },
+          {
+            "image": "01797.jpg",
+            "psnr": 22.9976,
+            "ssim": 0.9667
+          },
+          {
+            "image": "01798.jpg",
+            "psnr": 12.5943,
+            "ssim": 0.5874
+          },
+          {
+            "image": "01799.jpg",
+            "psnr": 29.7322,
+            "ssim": 0.9916
+          }
+        ]
+      },
+      "lab_unet": {
+        "method": "Lab U-Net",
+        "n": 200,
+        "mean_psnr": 21.4635,
+        "mean_ssim": 0.928,
+        "images": [
+          {
+            "image": "01600.jpg",
+            "psnr": 15.4281,
+            "ssim": 0.926
+          },
+          {
+            "image": "01601.jpg",
+            "psnr": 21.7372,
+            "ssim": 0.9454
+          },
+          {
+            "image": "01602.jpg",
+            "psnr": 18.8936,
+            "ssim": 0.9406
+          },
+          {
+            "image": "01603.jpg",
+            "psnr": 24.6843,
+            "ssim": 0.9632
+          },
+          {
+            "image": "01604.jpg",
+            "psnr": 20.3635,
+            "ssim": 0.9591
+          },
+          {
+            "image": "01605.jpg",
+            "psnr": 24.7732,
+            "ssim": 0.9684
+          },
+          {
+            "image": "01606.jpg",
+            "psnr": 15.992,
+            "ssim": 0.846
+          },
+          {
+            "image": "01607.jpg",
+            "psnr": 25.4351,
+            "ssim": 0.9651
+          },
+          {
+            "image": "01608.jpg",
+            "psnr": 24.9845,
+            "ssim": 0.9908
+          },
+          {
+            "image": "01609.jpg",
+            "psnr": 24.5395,
+            "ssim": 0.9841
+          },
+          {
+            "image": "01610.jpg",
+            "psnr": 21.1471,
+            "ssim": 0.9614
+          },
+          {
+            "image": "01611.jpg",
+            "psnr": 19.7143,
+            "ssim": 0.9169
+          },
+          {
+            "image": "01612.jpg",
+            "psnr": 21.966,
+            "ssim": 0.9477
+          },
+          {
+            "image": "01613.jpg",
+            "psnr": 22.7289,
+            "ssim": 0.9453
+          },
+          {
+            "image": "01614.jpg",
+            "psnr": 17.8428,
+            "ssim": 0.8766
+          },
+          {
+            "image": "01615.jpg",
+            "psnr": 21.6696,
+            "ssim": 0.8917
+          },
+          {
+            "image": "01616.jpg",
+            "psnr": 18.0566,
+            "ssim": 0.9245
+          },
+          {
+            "image": "01617.jpg",
+            "psnr": 28.6857,
+            "ssim": 0.9934
+          },
+          {
+            "image": "01618.jpg",
+            "psnr": 25.7323,
+            "ssim": 0.9926
+          },
+          {
+            "image": "01619.jpg",
+            "psnr": 19.0494,
+            "ssim": 0.9515
+          },
+          {
+            "image": "01620.jpg",
+            "psnr": 24.0442,
+            "ssim": 0.9205
+          },
+          {
+            "image": "01621.jpg",
+            "psnr": 21.5575,
+            "ssim": 0.9732
+          },
+          {
+            "image": "01622.jpg",
+            "psnr": 19.9924,
+            "ssim": 0.948
+          },
+          {
+            "image": "01623.jpg",
+            "psnr": 21.8305,
+            "ssim": 0.9509
+          },
+          {
+            "image": "01624.jpg",
+            "psnr": 24.146,
+            "ssim": 0.9812
+          },
+          {
+            "image": "01625.jpg",
+            "psnr": 24.8225,
+            "ssim": 0.9658
+          },
+          {
+            "image": "01626.jpg",
+            "psnr": 27.0715,
+            "ssim": 0.9918
+          },
+          {
+            "image": "01627.jpg",
+            "psnr": 26.4333,
+            "ssim": 0.9791
+          },
+          {
+            "image": "01628.jpg",
+            "psnr": 16.0176,
+            "ssim": 0.7923
+          },
+          {
+            "image": "01629.jpg",
+            "psnr": 25.3621,
+            "ssim": 0.9894
+          },
+          {
+            "image": "01630.jpg",
+            "psnr": 17.2641,
+            "ssim": 0.7609
+          },
+          {
+            "image": "01631.jpg",
+            "psnr": 20.7756,
+            "ssim": 0.924
+          },
+          {
+            "image": "01632.jpg",
+            "psnr": 20.9266,
+            "ssim": 0.9375
+          },
+          {
+            "image": "01633.jpg",
+            "psnr": 22.581,
+            "ssim": 0.9727
+          },
+          {
+            "image": "01634.jpg",
+            "psnr": 18.9927,
+            "ssim": 0.9155
+          },
+          {
+            "image": "01635.jpg",
+            "psnr": 22.6025,
+            "ssim": 0.9663
+          },
+          {
+            "image": "01636.jpg",
+            "psnr": 15.5643,
+            "ssim": 0.7917
+          },
+          {
+            "image": "01637.jpg",
+            "psnr": 19.3744,
+            "ssim": 0.9305
+          },
+          {
+            "image": "01638.jpg",
+            "psnr": 18.6886,
+            "ssim": 0.9228
+          },
+          {
+            "image": "01639.jpg",
+            "psnr": 26.7279,
+            "ssim": 0.9712
+          },
+          {
+            "image": "01640.jpg",
+            "psnr": 18.8493,
+            "ssim": 0.8931
+          },
+          {
+            "image": "01641.jpg",
+            "psnr": 22.7882,
+            "ssim": 0.9794
+          },
+          {
+            "image": "01642.jpg",
+            "psnr": 19.5877,
+            "ssim": 0.9165
+          },
+          {
+            "image": "01643.jpg",
+            "psnr": 19.9684,
+            "ssim": 0.9711
+          },
+          {
+            "image": "01644.jpg",
+            "psnr": 27.8028,
+            "ssim": 0.9784
+          },
+          {
+            "image": "01645.jpg",
+            "psnr": 22.3892,
+            "ssim": 0.9158
+          },
+          {
+            "image": "01646.jpg",
+            "psnr": 21.5854,
+            "ssim": 0.9692
+          },
+          {
+            "image": "01647.jpg",
+            "psnr": 17.7969,
+            "ssim": 0.898
+          },
+          {
+            "image": "01648.jpg",
+            "psnr": 25.6084,
+            "ssim": 0.9875
+          },
+          {
+            "image": "01649.jpg",
+            "psnr": 18.4173,
+            "ssim": 0.8872
+          },
+          {
+            "image": "01650.jpg",
+            "psnr": 17.944,
+            "ssim": 0.8904
+          },
+          {
+            "image": "01651.jpg",
+            "psnr": 25.6085,
+            "ssim": 0.9475
+          },
+          {
+            "image": "01652.jpg",
+            "psnr": 26.1421,
+            "ssim": 0.9843
+          },
+          {
+            "image": "01653.jpg",
+            "psnr": 24.2064,
+            "ssim": 0.9782
+          },
+          {
+            "image": "01654.jpg",
+            "psnr": 19.615,
+            "ssim": 0.9569
+          },
+          {
+            "image": "01655.jpg",
+            "psnr": 27.727,
+            "ssim": 0.9791
+          },
+          {
+            "image": "01656.jpg",
+            "psnr": 17.8535,
+            "ssim": 0.7923
+          },
+          {
+            "image": "01657.jpg",
+            "psnr": 21.8669,
+            "ssim": 0.9254
+          },
+          {
+            "image": "01658.jpg",
+            "psnr": 23.6528,
+            "ssim": 0.9824
+          },
+          {
+            "image": "01659.jpg",
+            "psnr": 25.7236,
+            "ssim": 0.9805
+          },
+          {
+            "image": "01660.jpg",
+            "psnr": 23.2113,
+            "ssim": 0.9457
+          },
+          {
+            "image": "01661.jpg",
+            "psnr": 21.2598,
+            "ssim": 0.9707
+          },
+          {
+            "image": "01662.jpg",
+            "psnr": 22.485,
+            "ssim": 0.9635
+          },
+          {
+            "image": "01663.jpg",
+            "psnr": 23.2726,
+            "ssim": 0.9628
+          },
+          {
+            "image": "01664.jpg",
+            "psnr": 20.95,
+            "ssim": 0.902
+          },
+          {
+            "image": "01665.jpg",
+            "psnr": 21.3928,
+            "ssim": 0.947
+          },
+          {
+            "image": "01666.jpg",
+            "psnr": 20.7403,
+            "ssim": 0.9056
+          },
+          {
+            "image": "01667.jpg",
+            "psnr": 20.6172,
+            "ssim": 0.9386
+          },
+          {
+            "image": "01668.jpg",
+            "psnr": 25.8073,
+            "ssim": 0.9763
+          },
+          {
+            "image": "01669.jpg",
+            "psnr": 18.9848,
+            "ssim": 0.9411
+          },
+          {
+            "image": "01670.jpg",
+            "psnr": 22.3382,
+            "ssim": 0.9453
+          },
+          {
+            "image": "01671.jpg",
+            "psnr": 22.6096,
+            "ssim": 0.9557
+          },
+          {
+            "image": "01672.jpg",
+            "psnr": 19.614,
+            "ssim": 0.9416
+          },
+          {
+            "image": "01673.jpg",
+            "psnr": 24.2214,
+            "ssim": 0.9641
+          },
+          {
+            "image": "01674.jpg",
+            "psnr": 16.7427,
+            "ssim": 0.84
+          },
+          {
+            "image": "01675.jpg",
+            "psnr": 21.6665,
+            "ssim": 0.9127
+          },
+          {
+            "image": "01676.jpg",
+            "psnr": 19.4894,
+            "ssim": 0.9472
+          },
+          {
+            "image": "01677.jpg",
+            "psnr": 21.9168,
+            "ssim": 0.9546
+          },
+          {
+            "image": "01678.jpg",
+            "psnr": 18.7548,
+            "ssim": 0.8896
+          },
+          {
+            "image": "01679.jpg",
+            "psnr": 21.1709,
+            "ssim": 0.9742
+          },
+          {
+            "image": "01680.jpg",
+            "psnr": 21.121,
+            "ssim": 0.9618
+          },
+          {
+            "image": "01681.jpg",
+            "psnr": 22.7968,
+            "ssim": 0.958
+          },
+          {
+            "image": "01682.jpg",
+            "psnr": 19.8037,
+            "ssim": 0.9252
+          },
+          {
+            "image": "01683.jpg",
+            "psnr": 19.8176,
+            "ssim": 0.9631
+          },
+          {
+            "image": "01684.jpg",
+            "psnr": 20.407,
+            "ssim": 0.9422
+          },
+          {
+            "image": "01685.jpg",
+            "psnr": 20.7425,
+            "ssim": 0.9603
+          },
+          {
+            "image": "01686.jpg",
+            "psnr": 16.8559,
+            "ssim": 0.7875
+          },
+          {
+            "image": "01687.jpg",
+            "psnr": 22.1427,
+            "ssim": 0.9502
+          },
+          {
+            "image": "01688.jpg",
+            "psnr": 19.2557,
+            "ssim": 0.9115
+          },
+          {
+            "image": "01689.jpg",
+            "psnr": 24.3311,
+            "ssim": 0.9776
+          },
+          {
+            "image": "01690.jpg",
+            "psnr": 21.0603,
+            "ssim": 0.9365
+          },
+          {
+            "image": "01691.jpg",
+            "psnr": 23.8467,
+            "ssim": 0.9721
+          },
+          {
+            "image": "01692.jpg",
+            "psnr": 24.2254,
+            "ssim": 0.9862
+          },
+          {
+            "image": "01693.jpg",
+            "psnr": 26.8467,
+            "ssim": 0.9897
+          },
+          {
+            "image": "01694.jpg",
+            "psnr": 21.9832,
+            "ssim": 0.9399
+          },
+          {
+            "image": "01695.jpg",
+            "psnr": 13.9618,
+            "ssim": 0.7934
+          },
+          {
+            "image": "01696.jpg",
+            "psnr": 13.9665,
+            "ssim": 0.7901
+          },
+          {
+            "image": "01697.jpg",
+            "psnr": 21.0836,
+            "ssim": 0.9522
+          },
+          {
+            "image": "01698.jpg",
+            "psnr": 20.8207,
+            "ssim": 0.9581
+          },
+          {
+            "image": "01699.jpg",
+            "psnr": 24.1873,
+            "ssim": 0.978
+          },
+          {
+            "image": "01700.jpg",
+            "psnr": 23.4205,
+            "ssim": 0.9787
+          },
+          {
+            "image": "01701.jpg",
+            "psnr": 21.9926,
+            "ssim": 0.9494
+          },
+          {
+            "image": "01702.jpg",
+            "psnr": 26.0457,
+            "ssim": 0.9822
+          },
+          {
+            "image": "01703.jpg",
+            "psnr": 17.7317,
+            "ssim": 0.8192
+          },
+          {
+            "image": "01704.jpg",
+            "psnr": 16.4956,
+            "ssim": 0.7486
+          },
+          {
+            "image": "01705.jpg",
+            "psnr": 21.2133,
+            "ssim": 0.9426
+          },
+          {
+            "image": "01706.jpg",
+            "psnr": 20.4196,
+            "ssim": 0.9479
+          },
+          {
+            "image": "01707.jpg",
+            "psnr": 20.087,
+            "ssim": 0.8906
+          },
+          {
+            "image": "01708.jpg",
+            "psnr": 20.2891,
+            "ssim": 0.8073
+          },
+          {
+            "image": "01709.jpg",
+            "psnr": 22.0221,
+            "ssim": 0.9886
+          },
+          {
+            "image": "01710.jpg",
+            "psnr": 19.3893,
+            "ssim": 0.9378
+          },
+          {
+            "image": "01711.jpg",
+            "psnr": 29.3025,
+            "ssim": 0.9885
+          },
+          {
+            "image": "01712.jpg",
+            "psnr": 21.5427,
+            "ssim": 0.9585
+          },
+          {
+            "image": "01713.jpg",
+            "psnr": 19.301,
+            "ssim": 0.9055
+          },
+          {
+            "image": "01714.jpg",
+            "psnr": 21.0639,
+            "ssim": 0.9701
+          },
+          {
+            "image": "01715.jpg",
+            "psnr": 14.369,
+            "ssim": 0.685
+          },
+          {
+            "image": "01716.jpg",
+            "psnr": 31.3075,
+            "ssim": 0.9848
+          },
+          {
+            "image": "01717.jpg",
+            "psnr": 28.7627,
+            "ssim": 0.9925
+          },
+          {
+            "image": "01718.jpg",
+            "psnr": 17.6674,
+            "ssim": 0.8697
+          },
+          {
+            "image": "01719.jpg",
+            "psnr": 14.4126,
+            "ssim": 0.8644
+          },
+          {
+            "image": "01720.jpg",
+            "psnr": 15.1662,
+            "ssim": 0.8137
+          },
+          {
+            "image": "01721.jpg",
+            "psnr": 17.0229,
+            "ssim": 0.7399
+          },
+          {
+            "image": "01722.jpg",
+            "psnr": 15.9163,
+            "ssim": 0.8222
+          },
+          {
+            "image": "01723.jpg",
+            "psnr": 18.4284,
+            "ssim": 0.9177
+          },
+          {
+            "image": "01724.jpg",
+            "psnr": 25.9874,
+            "ssim": 0.9893
+          },
+          {
+            "image": "01725.jpg",
+            "psnr": 25.6664,
+            "ssim": 0.992
+          },
+          {
+            "image": "01726.jpg",
+            "psnr": 24.1147,
+            "ssim": 0.9655
+          },
+          {
+            "image": "01727.jpg",
+            "psnr": 28.5243,
+            "ssim": 0.9936
+          },
+          {
+            "image": "01728.jpg",
+            "psnr": 22.3058,
+            "ssim": 0.9549
+          },
+          {
+            "image": "01729.jpg",
+            "psnr": 24.8634,
+            "ssim": 0.9865
+          },
+          {
+            "image": "01730.jpg",
+            "psnr": 20.4278,
+            "ssim": 0.9268
+          },
+          {
+            "image": "01731.jpg",
+            "psnr": 17.7132,
+            "ssim": 0.8728
+          },
+          {
+            "image": "01732.jpg",
+            "psnr": 24.2763,
+            "ssim": 0.9856
+          },
+          {
+            "image": "01733.jpg",
+            "psnr": 26.3577,
+            "ssim": 0.9791
+          },
+          {
+            "image": "01734.jpg",
+            "psnr": 18.8216,
+            "ssim": 0.8894
+          },
+          {
+            "image": "01735.jpg",
+            "psnr": 22.8734,
+            "ssim": 0.9738
+          },
+          {
+            "image": "01736.jpg",
+            "psnr": 23.2561,
+            "ssim": 0.9781
+          },
+          {
+            "image": "01737.jpg",
+            "psnr": 25.3892,
+            "ssim": 0.9823
+          },
+          {
+            "image": "01738.jpg",
+            "psnr": 16.7902,
+            "ssim": 0.888
+          },
+          {
+            "image": "01739.jpg",
+            "psnr": 22.9812,
+            "ssim": 0.9713
+          },
+          {
+            "image": "01740.jpg",
+            "psnr": 19.935,
+            "ssim": 0.9389
+          },
+          {
+            "image": "01741.jpg",
+            "psnr": 25.7126,
+            "ssim": 0.9729
+          },
+          {
+            "image": "01742.jpg",
+            "psnr": 21.5482,
+            "ssim": 0.942
+          },
+          {
+            "image": "01743.jpg",
+            "psnr": 24.8199,
+            "ssim": 0.9581
+          },
+          {
+            "image": "01744.jpg",
+            "psnr": 23.1789,
+            "ssim": 0.9769
+          },
+          {
+            "image": "01745.jpg",
+            "psnr": 19.3225,
+            "ssim": 0.9557
+          },
+          {
+            "image": "01746.jpg",
+            "psnr": 21.2287,
+            "ssim": 0.9654
+          },
+          {
+            "image": "01747.jpg",
+            "psnr": 19.36,
+            "ssim": 0.9381
+          },
+          {
+            "image": "01748.jpg",
+            "psnr": 17.9816,
+            "ssim": 0.9254
+          },
+          {
+            "image": "01749.jpg",
+            "psnr": 23.7785,
+            "ssim": 0.9774
+          },
+          {
+            "image": "01750.jpg",
+            "psnr": 14.4418,
+            "ssim": 0.8832
+          },
+          {
+            "image": "01751.jpg",
+            "psnr": 31.7134,
+            "ssim": 0.9949
+          },
+          {
+            "image": "01752.jpg",
+            "psnr": 21.4582,
+            "ssim": 0.9491
+          },
+          {
+            "image": "01753.jpg",
+            "psnr": 21.4048,
+            "ssim": 0.9498
+          },
+          {
+            "image": "01754.jpg",
+            "psnr": 21.8394,
+            "ssim": 0.965
+          },
+          {
+            "image": "01755.jpg",
+            "psnr": 18.3806,
+            "ssim": 0.8899
+          },
+          {
+            "image": "01756.jpg",
+            "psnr": 17.4653,
+            "ssim": 0.8592
+          },
+          {
+            "image": "01757.jpg",
+            "psnr": 17.8996,
+            "ssim": 0.9232
+          },
+          {
+            "image": "01758.jpg",
+            "psnr": 16.8445,
+            "ssim": 0.8475
+          },
+          {
+            "image": "01759.jpg",
+            "psnr": 22.1507,
+            "ssim": 0.9615
+          },
+          {
+            "image": "01760.jpg",
+            "psnr": 15.1917,
+            "ssim": 0.8906
+          },
+          {
+            "image": "01761.jpg",
+            "psnr": 25.8119,
+            "ssim": 0.9894
+          },
+          {
+            "image": "01762.jpg",
+            "psnr": 13.3275,
+            "ssim": 0.6125
+          },
+          {
+            "image": "01763.jpg",
+            "psnr": 15.0709,
+            "ssim": 0.7863
+          },
+          {
+            "image": "01764.jpg",
+            "psnr": 12.1641,
+            "ssim": 0.7238
+          },
+          {
+            "image": "01765.jpg",
+            "psnr": 20.26,
+            "ssim": 0.918
+          },
+          {
+            "image": "01766.jpg",
+            "psnr": 17.9007,
+            "ssim": 0.8352
+          },
+          {
+            "image": "01767.jpg",
+            "psnr": 26.9687,
+            "ssim": 0.993
+          },
+          {
+            "image": "01768.jpg",
+            "psnr": 27.231,
+            "ssim": 0.9915
+          },
+          {
+            "image": "01769.jpg",
+            "psnr": 22.7361,
+            "ssim": 0.9622
+          },
+          {
+            "image": "01770.jpg",
+            "psnr": 20.6081,
+            "ssim": 0.9589
+          },
+          {
+            "image": "01771.jpg",
+            "psnr": 19.6134,
+            "ssim": 0.9411
+          },
+          {
+            "image": "01772.jpg",
+            "psnr": 18.1216,
+            "ssim": 0.8641
+          },
+          {
+            "image": "01773.jpg",
+            "psnr": 14.5585,
+            "ssim": 0.8397
+          },
+          {
+            "image": "01774.jpg",
+            "psnr": 28.0816,
+            "ssim": 0.9817
+          },
+          {
+            "image": "01775.jpg",
+            "psnr": 26.7961,
+            "ssim": 0.8741
+          },
+          {
+            "image": "01776.jpg",
+            "psnr": 33.3363,
+            "ssim": 0.9817
+          },
+          {
+            "image": "01777.jpg",
+            "psnr": 23.131,
+            "ssim": 0.9755
+          },
+          {
+            "image": "01778.jpg",
+            "psnr": 24.382,
+            "ssim": 0.9786
+          },
+          {
+            "image": "01779.jpg",
+            "psnr": 27.7554,
+            "ssim": 0.9905
+          },
+          {
+            "image": "01780.jpg",
+            "psnr": 13.7977,
+            "ssim": 0.6768
+          },
+          {
+            "image": "01781.jpg",
+            "psnr": 21.8723,
+            "ssim": 0.97
+          },
+          {
+            "image": "01782.jpg",
+            "psnr": 26.4689,
+            "ssim": 0.9515
+          },
+          {
+            "image": "01783.jpg",
+            "psnr": 16.8963,
+            "ssim": 0.9092
+          },
+          {
+            "image": "01784.jpg",
+            "psnr": 21.2988,
+            "ssim": 0.9143
+          },
+          {
+            "image": "01785.jpg",
+            "psnr": 23.2078,
+            "ssim": 0.9428
+          },
+          {
+            "image": "01786.jpg",
+            "psnr": 22.3751,
+            "ssim": 0.947
+          },
+          {
+            "image": "01787.jpg",
+            "psnr": 26.3677,
+            "ssim": 0.9761
+          },
+          {
+            "image": "01788.jpg",
+            "psnr": 17.8054,
+            "ssim": 0.9467
+          },
+          {
+            "image": "01789.jpg",
+            "psnr": 20.5386,
+            "ssim": 0.9705
+          },
+          {
+            "image": "01790.jpg",
+            "psnr": 18.9656,
+            "ssim": 0.9413
+          },
+          {
+            "image": "01791.jpg",
+            "psnr": 17.8157,
+            "ssim": 0.9152
+          },
+          {
+            "image": "01792.jpg",
+            "psnr": 24.298,
+            "ssim": 0.979
+          },
+          {
+            "image": "01793.jpg",
+            "psnr": 18.1862,
+            "ssim": 0.808
+          },
+          {
+            "image": "01794.jpg",
+            "psnr": 24.42,
+            "ssim": 0.9675
+          },
+          {
+            "image": "01795.jpg",
+            "psnr": 19.2226,
+            "ssim": 0.9486
+          },
+          {
+            "image": "01796.jpg",
+            "psnr": 20.8628,
+            "ssim": 0.9501
+          },
+          {
+            "image": "01797.jpg",
+            "psnr": 21.9985,
+            "ssim": 0.9616
+          },
+          {
+            "image": "01798.jpg",
+            "psnr": 11.5973,
+            "ssim": 0.5353
+          },
+          {
+            "image": "01799.jpg",
+            "psnr": 27.6451,
+            "ssim": 0.9853
+          }
+        ]
+      },
+      "zhang_dnn": {
+        "method": "Zhang DNN",
+        "n": 200,
+        "mean_psnr": 22.4934,
+        "mean_ssim": 0.9327,
+        "images": [
+          {
+            "image": "01600.jpg",
+            "psnr": 23.0444,
+            "ssim": 0.9752
+          },
+          {
+            "image": "01601.jpg",
+            "psnr": 22.1421,
+            "ssim": 0.9321
+          },
+          {
+            "image": "01602.jpg",
+            "psnr": 17.2449,
+            "ssim": 0.8959
+          },
+          {
+            "image": "01603.jpg",
+            "psnr": 26.1011,
+            "ssim": 0.9761
+          },
+          {
+            "image": "01604.jpg",
+            "psnr": 23.4574,
+            "ssim": 0.982
+          },
+          {
+            "image": "01605.jpg",
+            "psnr": 14.7214,
+            "ssim": 0.7864
+          },
+          {
+            "image": "01606.jpg",
+            "psnr": 22.0877,
+            "ssim": 0.9065
+          },
+          {
+            "image": "01607.jpg",
+            "psnr": 22.4702,
+            "ssim": 0.9422
+          },
+          {
+            "image": "01608.jpg",
+            "psnr": 25.5156,
+            "ssim": 0.99
+          },
+          {
+            "image": "01609.jpg",
+            "psnr": 21.901,
+            "ssim": 0.9752
+          },
+          {
+            "image": "01610.jpg",
+            "psnr": 23.6911,
+            "ssim": 0.9744
+          },
+          {
+            "image": "01611.jpg",
+            "psnr": 23.3224,
+            "ssim": 0.939
+          },
+          {
+            "image": "01612.jpg",
+            "psnr": 15.304,
+            "ssim": 0.8368
+          },
+          {
+            "image": "01613.jpg",
+            "psnr": 13.1136,
+            "ssim": 0.8226
+          },
+          {
+            "image": "01614.jpg",
+            "psnr": 15.4808,
+            "ssim": 0.8054
+          },
+          {
+            "image": "01615.jpg",
+            "psnr": 24.7306,
+            "ssim": 0.9413
+          },
+          {
+            "image": "01616.jpg",
+            "psnr": 13.2143,
+            "ssim": 0.8266
+          },
+          {
+            "image": "01617.jpg",
+            "psnr": 21.4952,
+            "ssim": 0.9708
+          },
+          {
+            "image": "01618.jpg",
+            "psnr": 26.1542,
+            "ssim": 0.9907
+          },
+          {
+            "image": "01619.jpg",
+            "psnr": 23.8738,
+            "ssim": 0.9733
+          },
+          {
+            "image": "01620.jpg",
+            "psnr": 18.8634,
+            "ssim": 0.8968
+          },
+          {
+            "image": "01621.jpg",
+            "psnr": 22.1999,
+            "ssim": 0.9704
+          },
+          {
+            "image": "01622.jpg",
+            "psnr": 19.8691,
+            "ssim": 0.9508
+          },
+          {
+            "image": "01623.jpg",
+            "psnr": 23.9023,
+            "ssim": 0.9597
+          },
+          {
+            "image": "01624.jpg",
+            "psnr": 22.2913,
+            "ssim": 0.9726
+          },
+          {
+            "image": "01625.jpg",
+            "psnr": 17.4806,
+            "ssim": 0.8322
+          },
+          {
+            "image": "01626.jpg",
+            "psnr": 25.5506,
+            "ssim": 0.9852
+          },
+          {
+            "image": "01627.jpg",
+            "psnr": 22.06,
+            "ssim": 0.965
+          },
+          {
+            "image": "01628.jpg",
+            "psnr": 20.7604,
+            "ssim": 0.8979
+          },
+          {
+            "image": "01629.jpg",
+            "psnr": 28.7831,
+            "ssim": 0.9922
+          },
+          {
+            "image": "01630.jpg",
+            "psnr": 23.751,
+            "ssim": 0.9378
+          },
+          {
+            "image": "01631.jpg",
+            "psnr": 21.8577,
+            "ssim": 0.9349
+          },
+          {
+            "image": "01632.jpg",
+            "psnr": 23.4307,
+            "ssim": 0.9588
+          },
+          {
+            "image": "01633.jpg",
+            "psnr": 22.5486,
+            "ssim": 0.9733
+          },
+          {
+            "image": "01634.jpg",
+            "psnr": 21.1438,
+            "ssim": 0.9435
+          },
+          {
+            "image": "01635.jpg",
+            "psnr": 16.216,
+            "ssim": 0.6675
+          },
+          {
+            "image": "01636.jpg",
+            "psnr": 14.2304,
+            "ssim": 0.6964
+          },
+          {
+            "image": "01637.jpg",
+            "psnr": 23.3678,
+            "ssim": 0.9693
+          },
+          {
+            "image": "01638.jpg",
+            "psnr": 21.8796,
+            "ssim": 0.9406
+          },
+          {
+            "image": "01639.jpg",
+            "psnr": 19.24,
+            "ssim": 0.8061
+          },
+          {
+            "image": "01640.jpg",
+            "psnr": 20.2609,
+            "ssim": 0.8975
+          },
+          {
+            "image": "01641.jpg",
+            "psnr": 23.8733,
+            "ssim": 0.9762
+          },
+          {
+            "image": "01642.jpg",
+            "psnr": 23.5718,
+            "ssim": 0.929
+          },
+          {
+            "image": "01643.jpg",
+            "psnr": 28.2648,
+            "ssim": 0.989
+          },
+          {
+            "image": "01644.jpg",
+            "psnr": 25.1752,
+            "ssim": 0.9714
+          },
+          {
+            "image": "01645.jpg",
+            "psnr": 23.139,
+            "ssim": 0.9394
+          },
+          {
+            "image": "01646.jpg",
+            "psnr": 24.7123,
+            "ssim": 0.981
+          },
+          {
+            "image": "01647.jpg",
+            "psnr": 26.6608,
+            "ssim": 0.9599
+          },
+          {
+            "image": "01648.jpg",
+            "psnr": 20.1353,
+            "ssim": 0.9573
+          },
+          {
+            "image": "01649.jpg",
+            "psnr": 23.6015,
+            "ssim": 0.9518
+          },
+          {
+            "image": "01650.jpg",
+            "psnr": 21.7551,
+            "ssim": 0.9359
+          },
+          {
+            "image": "01651.jpg",
+            "psnr": 19.9608,
+            "ssim": 0.8419
+          },
+          {
+            "image": "01652.jpg",
+            "psnr": 27.333,
+            "ssim": 0.9873
+          },
+          {
+            "image": "01653.jpg",
+            "psnr": 21.8902,
+            "ssim": 0.9667
+          },
+          {
+            "image": "01654.jpg",
+            "psnr": 19.8747,
+            "ssim": 0.9595
+          },
+          {
+            "image": "01655.jpg",
+            "psnr": 18.0853,
+            "ssim": 0.8973
+          },
+          {
+            "image": "01656.jpg",
+            "psnr": 22.2954,
+            "ssim": 0.926
+          },
+          {
+            "image": "01657.jpg",
+            "psnr": 23.4957,
+            "ssim": 0.962
+          },
+          {
+            "image": "01658.jpg",
+            "psnr": 22.6012,
+            "ssim": 0.9758
+          },
+          {
+            "image": "01659.jpg",
+            "psnr": 22.3964,
+            "ssim": 0.9589
+          },
+          {
+            "image": "01660.jpg",
+            "psnr": 30.1679,
+            "ssim": 0.9861
+          },
+          {
+            "image": "01661.jpg",
+            "psnr": 21.7613,
+            "ssim": 0.9715
+          },
+          {
+            "image": "01662.jpg",
+            "psnr": 26.7958,
+            "ssim": 0.9872
+          },
+          {
+            "image": "01663.jpg",
+            "psnr": 22.4857,
+            "ssim": 0.9553
+          },
+          {
+            "image": "01664.jpg",
+            "psnr": 20.7575,
+            "ssim": 0.9357
+          },
+          {
+            "image": "01665.jpg",
+            "psnr": 25.0631,
+            "ssim": 0.9746
+          },
+          {
+            "image": "01666.jpg",
+            "psnr": 25.5259,
+            "ssim": 0.9664
+          },
+          {
+            "image": "01667.jpg",
+            "psnr": 26.4798,
+            "ssim": 0.9885
+          },
+          {
+            "image": "01668.jpg",
+            "psnr": 25.8845,
+            "ssim": 0.9807
+          },
+          {
+            "image": "01669.jpg",
+            "psnr": 18.9119,
+            "ssim": 0.9432
+          },
+          {
+            "image": "01670.jpg",
+            "psnr": 27.9082,
+            "ssim": 0.9774
+          },
+          {
+            "image": "01671.jpg",
+            "psnr": 17.6327,
+            "ssim": 0.935
+          },
+          {
+            "image": "01672.jpg",
+            "psnr": 25.0798,
+            "ssim": 0.9771
+          },
+          {
+            "image": "01673.jpg",
+            "psnr": 29.626,
+            "ssim": 0.9908
+          },
+          {
+            "image": "01674.jpg",
+            "psnr": 22.049,
+            "ssim": 0.9363
+          },
+          {
+            "image": "01675.jpg",
+            "psnr": 17.8025,
+            "ssim": 0.8709
+          },
+          {
+            "image": "01676.jpg",
+            "psnr": 18.9539,
+            "ssim": 0.8847
+          },
+          {
+            "image": "01677.jpg",
+            "psnr": 19.3707,
+            "ssim": 0.9151
+          },
+          {
+            "image": "01678.jpg",
+            "psnr": 20.9298,
+            "ssim": 0.9078
+          },
+          {
+            "image": "01679.jpg",
+            "psnr": 28.5154,
+            "ssim": 0.9937
+          },
+          {
+            "image": "01680.jpg",
+            "psnr": 25.6375,
+            "ssim": 0.9862
+          },
+          {
+            "image": "01681.jpg",
+            "psnr": 28.3371,
+            "ssim": 0.9864
+          },
+          {
+            "image": "01682.jpg",
+            "psnr": 19.2722,
+            "ssim": 0.9197
+          },
+          {
+            "image": "01683.jpg",
+            "psnr": 20.098,
+            "ssim": 0.9466
+          },
+          {
+            "image": "01684.jpg",
+            "psnr": 25.4521,
+            "ssim": 0.9784
+          },
+          {
+            "image": "01685.jpg",
+            "psnr": 21.7483,
+            "ssim": 0.9687
+          },
+          {
+            "image": "01686.jpg",
+            "psnr": 22.513,
+            "ssim": 0.8876
+          },
+          {
+            "image": "01687.jpg",
+            "psnr": 22.2686,
+            "ssim": 0.9597
+          },
+          {
+            "image": "01688.jpg",
+            "psnr": 20.9249,
+            "ssim": 0.9197
+          },
+          {
+            "image": "01689.jpg",
+            "psnr": 25.4715,
+            "ssim": 0.9823
+          },
+          {
+            "image": "01690.jpg",
+            "psnr": 25.741,
+            "ssim": 0.9784
+          },
+          {
+            "image": "01691.jpg",
+            "psnr": 28.6025,
+            "ssim": 0.9913
+          },
+          {
+            "image": "01692.jpg",
+            "psnr": 30.81,
+            "ssim": 0.9968
+          },
+          {
+            "image": "01693.jpg",
+            "psnr": 27.5093,
+            "ssim": 0.9904
+          },
+          {
+            "image": "01694.jpg",
+            "psnr": 17.8639,
+            "ssim": 0.8425
+          },
+          {
+            "image": "01695.jpg",
+            "psnr": 14.4141,
+            "ssim": 0.8082
+          },
+          {
+            "image": "01696.jpg",
+            "psnr": 16.2465,
+            "ssim": 0.7859
+          },
+          {
+            "image": "01697.jpg",
+            "psnr": 25.3847,
+            "ssim": 0.9703
+          },
+          {
+            "image": "01698.jpg",
+            "psnr": 25.1232,
+            "ssim": 0.977
+          },
+          {
+            "image": "01699.jpg",
+            "psnr": 16.2639,
+            "ssim": 0.9143
+          },
+          {
+            "image": "01700.jpg",
+            "psnr": 20.8995,
+            "ssim": 0.9665
+          },
+          {
+            "image": "01701.jpg",
+            "psnr": 16.8632,
+            "ssim": 0.902
+          },
+          {
+            "image": "01702.jpg",
+            "psnr": 25.7602,
+            "ssim": 0.9825
+          },
+          {
+            "image": "01703.jpg",
+            "psnr": 26.6739,
+            "ssim": 0.9708
+          },
+          {
+            "image": "01704.jpg",
+            "psnr": 13.07,
+            "ssim": 0.5666
+          },
+          {
+            "image": "01705.jpg",
+            "psnr": 25.2143,
+            "ssim": 0.9701
+          },
+          {
+            "image": "01706.jpg",
+            "psnr": 23.0929,
+            "ssim": 0.9732
+          },
+          {
+            "image": "01707.jpg",
+            "psnr": 22.0468,
+            "ssim": 0.9391
+          },
+          {
+            "image": "01708.jpg",
+            "psnr": 25.727,
+            "ssim": 0.8808
+          },
+          {
+            "image": "01709.jpg",
+            "psnr": 25.9866,
+            "ssim": 0.9891
+          },
+          {
+            "image": "01710.jpg",
+            "psnr": 25.2466,
+            "ssim": 0.9777
+          },
+          {
+            "image": "01711.jpg",
+            "psnr": 23.2704,
+            "ssim": 0.9529
+          },
+          {
+            "image": "01712.jpg",
+            "psnr": 24.8783,
+            "ssim": 0.9834
+          },
+          {
+            "image": "01713.jpg",
+            "psnr": 23.5738,
+            "ssim": 0.9481
+          },
+          {
+            "image": "01714.jpg",
+            "psnr": 25.1418,
+            "ssim": 0.9862
+          },
+          {
+            "image": "01715.jpg",
+            "psnr": 23.7118,
+            "ssim": 0.8338
+          },
+          {
+            "image": "01716.jpg",
+            "psnr": 29.472,
+            "ssim": 0.9605
+          },
+          {
+            "image": "01717.jpg",
+            "psnr": 35.6623,
+            "ssim": 0.9984
+          },
+          {
+            "image": "01718.jpg",
+            "psnr": 15.5483,
+            "ssim": 0.7652
+          },
+          {
+            "image": "01719.jpg",
+            "psnr": 25.4683,
+            "ssim": 0.9794
+          },
+          {
+            "image": "01720.jpg",
+            "psnr": 22.3303,
+            "ssim": 0.9308
+          },
+          {
+            "image": "01721.jpg",
+            "psnr": 20.53,
+            "ssim": 0.8446
+          },
+          {
+            "image": "01722.jpg",
+            "psnr": 23.5752,
+            "ssim": 0.8793
+          },
+          {
+            "image": "01723.jpg",
+            "psnr": 19.608,
+            "ssim": 0.9411
+          },
+          {
+            "image": "01724.jpg",
+            "psnr": 19.8277,
+            "ssim": 0.9575
+          },
+          {
+            "image": "01725.jpg",
+            "psnr": 27.5396,
+            "ssim": 0.9902
+          },
+          {
+            "image": "01726.jpg",
+            "psnr": 17.7693,
+            "ssim": 0.8672
+          },
+          {
+            "image": "01727.jpg",
+            "psnr": 31.7585,
+            "ssim": 0.9958
+          },
+          {
+            "image": "01728.jpg",
+            "psnr": 24.4555,
+            "ssim": 0.9759
+          },
+          {
+            "image": "01729.jpg",
+            "psnr": 21.9914,
+            "ssim": 0.983
+          },
+          {
+            "image": "01730.jpg",
+            "psnr": 21.7554,
+            "ssim": 0.9417
+          },
+          {
+            "image": "01731.jpg",
+            "psnr": 16.0109,
+            "ssim": 0.8287
+          },
+          {
+            "image": "01732.jpg",
+            "psnr": 22.683,
+            "ssim": 0.9844
+          },
+          {
+            "image": "01733.jpg",
+            "psnr": 24.4258,
+            "ssim": 0.9772
+          },
+          {
+            "image": "01734.jpg",
+            "psnr": 16.3581,
+            "ssim": 0.7971
+          },
+          {
+            "image": "01735.jpg",
+            "psnr": 21.1521,
+            "ssim": 0.9601
+          },
+          {
+            "image": "01736.jpg",
+            "psnr": 24.0813,
+            "ssim": 0.982
+          },
+          {
+            "image": "01737.jpg",
+            "psnr": 21.4514,
+            "ssim": 0.9549
+          },
+          {
+            "image": "01738.jpg",
+            "psnr": 23.7747,
+            "ssim": 0.9449
+          },
+          {
+            "image": "01739.jpg",
+            "psnr": 22.7026,
+            "ssim": 0.9732
+          },
+          {
+            "image": "01740.jpg",
+            "psnr": 18.9647,
+            "ssim": 0.9362
+          },
+          {
+            "image": "01741.jpg",
+            "psnr": 24.1048,
+            "ssim": 0.975
+          },
+          {
+            "image": "01742.jpg",
+            "psnr": 25.051,
+            "ssim": 0.9775
+          },
+          {
+            "image": "01743.jpg",
+            "psnr": 24.8541,
+            "ssim": 0.9603
+          },
+          {
+            "image": "01744.jpg",
+            "psnr": 21.9556,
+            "ssim": 0.9686
+          },
+          {
+            "image": "01745.jpg",
+            "psnr": 24.8804,
+            "ssim": 0.9804
+          },
+          {
+            "image": "01746.jpg",
+            "psnr": 21.2978,
+            "ssim": 0.953
+          },
+          {
+            "image": "01747.jpg",
+            "psnr": 22.3717,
+            "ssim": 0.961
+          },
+          {
+            "image": "01748.jpg",
+            "psnr": 22.9335,
+            "ssim": 0.953
+          },
+          {
+            "image": "01749.jpg",
+            "psnr": 22.8652,
+            "ssim": 0.9774
+          },
+          {
+            "image": "01750.jpg",
+            "psnr": 20.4198,
+            "ssim": 0.9484
+          },
+          {
+            "image": "01751.jpg",
+            "psnr": 19.667,
+            "ssim": 0.8347
+          },
+          {
+            "image": "01752.jpg",
+            "psnr": 19.2503,
+            "ssim": 0.9283
+          },
+          {
+            "image": "01753.jpg",
+            "psnr": 20.2989,
+            "ssim": 0.8967
+          },
+          {
+            "image": "01754.jpg",
+            "psnr": 24.8819,
+            "ssim": 0.9812
+          },
+          {
+            "image": "01755.jpg",
+            "psnr": 22.9797,
+            "ssim": 0.9417
+          },
+          {
+            "image": "01756.jpg",
+            "psnr": 21.36,
+            "ssim": 0.9183
+          },
+          {
+            "image": "01757.jpg",
+            "psnr": 20.8156,
+            "ssim": 0.9617
+          },
+          {
+            "image": "01758.jpg",
+            "psnr": 17.3756,
+            "ssim": 0.8447
+          },
+          {
+            "image": "01759.jpg",
+            "psnr": 22.1247,
+            "ssim": 0.9546
+          },
+          {
+            "image": "01760.jpg",
+            "psnr": 21.1625,
+            "ssim": 0.9319
+          },
+          {
+            "image": "01761.jpg",
+            "psnr": 25.3452,
+            "ssim": 0.9887
+          },
+          {
+            "image": "01762.jpg",
+            "psnr": 12.7882,
+            "ssim": 0.6241
+          },
+          {
+            "image": "01763.jpg",
+            "psnr": 20.8757,
+            "ssim": 0.9525
+          },
+          {
+            "image": "01764.jpg",
+            "psnr": 20.4519,
+            "ssim": 0.9023
+          },
+          {
+            "image": "01765.jpg",
+            "psnr": 19.8653,
+            "ssim": 0.9094
+          },
+          {
+            "image": "01766.jpg",
+            "psnr": 15.1254,
+            "ssim": 0.7323
+          },
+          {
+            "image": "01767.jpg",
+            "psnr": 28.081,
+            "ssim": 0.9935
+          },
+          {
+            "image": "01768.jpg",
+            "psnr": 21.9389,
+            "ssim": 0.9734
+          },
+          {
+            "image": "01769.jpg",
+            "psnr": 21.8065,
+            "ssim": 0.9341
+          },
+          {
+            "image": "01770.jpg",
+            "psnr": 22.0093,
+            "ssim": 0.9655
+          },
+          {
+            "image": "01771.jpg",
+            "psnr": 24.2481,
+            "ssim": 0.9315
+          },
+          {
+            "image": "01772.jpg",
+            "psnr": 23.8427,
+            "ssim": 0.9581
+          },
+          {
+            "image": "01773.jpg",
+            "psnr": 22.4015,
+            "ssim": 0.9259
+          },
+          {
+            "image": "01774.jpg",
+            "psnr": 17.6331,
+            "ssim": 0.8644
+          },
+          {
+            "image": "01775.jpg",
+            "psnr": 23.0521,
+            "ssim": 0.8176
+          },
+          {
+            "image": "01776.jpg",
+            "psnr": 20.1269,
+            "ssim": 0.8521
+          },
+          {
+            "image": "01777.jpg",
+            "psnr": 22.3939,
+            "ssim": 0.9639
+          },
+          {
+            "image": "01778.jpg",
+            "psnr": 23.3789,
+            "ssim": 0.9729
+          },
+          {
+            "image": "01779.jpg",
+            "psnr": 19.6542,
+            "ssim": 0.9488
+          },
+          {
+            "image": "01780.jpg",
+            "psnr": 19.9436,
+            "ssim": 0.8414
+          },
+          {
+            "image": "01781.jpg",
+            "psnr": 22.9723,
+            "ssim": 0.9784
+          },
+          {
+            "image": "01782.jpg",
+            "psnr": 24.1817,
+            "ssim": 0.9033
+          },
+          {
+            "image": "01783.jpg",
+            "psnr": 30.975,
+            "ssim": 0.9851
+          },
+          {
+            "image": "01784.jpg",
+            "psnr": 24.8963,
+            "ssim": 0.9536
+          },
+          {
+            "image": "01785.jpg",
+            "psnr": 24.7339,
+            "ssim": 0.9686
+          },
+          {
+            "image": "01786.jpg",
+            "psnr": 24.327,
+            "ssim": 0.9621
+          },
+          {
+            "image": "01787.jpg",
+            "psnr": 27.1487,
+            "ssim": 0.9603
+          },
+          {
+            "image": "01788.jpg",
+            "psnr": 21.9926,
+            "ssim": 0.9523
+          },
+          {
+            "image": "01789.jpg",
+            "psnr": 20.6031,
+            "ssim": 0.9729
+          },
+          {
+            "image": "01790.jpg",
+            "psnr": 23.2401,
+            "ssim": 0.9766
+          },
+          {
+            "image": "01791.jpg",
+            "psnr": 25.7972,
+            "ssim": 0.9784
+          },
+          {
+            "image": "01792.jpg",
+            "psnr": 26.4315,
+            "ssim": 0.9865
+          },
+          {
+            "image": "01793.jpg",
+            "psnr": 19.7582,
+            "ssim": 0.8535
+          },
+          {
+            "image": "01794.jpg",
+            "psnr": 28.2211,
+            "ssim": 0.9855
+          },
+          {
+            "image": "01795.jpg",
+            "psnr": 24.2455,
+            "ssim": 0.9831
+          },
+          {
+            "image": "01796.jpg",
+            "psnr": 23.3819,
+            "ssim": 0.9718
+          },
+          {
+            "image": "01797.jpg",
+            "psnr": 21.2804,
+            "ssim": 0.9531
+          },
+          {
+            "image": "01798.jpg",
+            "psnr": 13.6853,
+            "ssim": 0.6383
+          },
+          {
+            "image": "01799.jpg",
+            "psnr": 26.1784,
+            "ssim": 0.9855
+          }
+        ]
+      }
+    }
+  },
+  "note": "PSNR uses data_range 255. Gray-copy can win PSNR because it keeps luminance exact. SSIM and visible color are the better check for a colorizer. Notebook PSNR 8.31 used a [0,1] formula on tensors that were normalized to [-1,1]."
 }

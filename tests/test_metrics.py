@@ -19,3 +19,14 @@ def test_gray_copy_keeps_shape():
     rgb = gray_to_rgb(gray)
     assert rgb.shape == (3, 4, 3)
     assert np.allclose(rgb[:, :, 0], rgb[:, :, 2])
+
+
+def test_lab_roundtrip_keeps_shape():
+    from colorify.lab import lab_to_rgb, rgb_to_lab
+
+    rgb = np.zeros((16, 16, 3), dtype=np.float32)
+    rgb[:, :, 0] = 180
+    rgb[:, :, 1] = 40
+    rgb[:, :, 2] = 40
+    restored = lab_to_rgb(rgb_to_lab(rgb))
+    assert restored.shape == rgb.shape
