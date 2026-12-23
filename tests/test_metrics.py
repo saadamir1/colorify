@@ -1,0 +1,21 @@
+import numpy as np
+
+from colorify.images import gray_to_rgb
+from colorify.metrics import psnr, ssim
+
+
+def test_psnr_identical_is_high():
+    image = np.full((16, 16, 3), 120, dtype=np.float32)
+    assert psnr(image, image) >= 90
+
+
+def test_ssim_identical_is_one():
+    image = np.arange(16 * 16 * 3, dtype=np.float32).reshape(16, 16, 3)
+    assert ssim(image, image) > 0.99
+
+
+def test_gray_copy_keeps_shape():
+    gray = np.arange(12, dtype=np.float32).reshape(3, 4)
+    rgb = gray_to_rgb(gray)
+    assert rgb.shape == (3, 4, 3)
+    assert np.allclose(rgb[:, :, 0], rgb[:, :, 2])

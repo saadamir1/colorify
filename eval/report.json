@@ -1,0 +1,29 @@
+{
+  "method": "gray-copy baseline: copy L into R, G, and B",
+  "n": 4,
+  "mean_psnr": 15.6107,
+  "mean_ssim": 0.7396,
+  "images": [
+    {
+      "image": "fronalpstock.jpg",
+      "psnr": 18.7909,
+      "ssim": 0.9228
+    },
+    {
+      "image": "eiffel.jpg",
+      "psnr": 18.9503,
+      "ssim": 0.8433
+    },
+    {
+      "image": "sunflower.jpg",
+      "psnr": 11.983,
+      "ssim": 0.4688
+    },
+    {
+      "image": "oranges.jpg",
+      "psnr": 12.7187,
+      "ssim": 0.7234
+    }
+  ],
+  "note": "This is a measured floor on public photos. Notebook U-Net / Pix2Pix scores stay separate."
+}

@@ -1,7 +1,9 @@
+numpy
+Pillow
+pytest
 torch
 torchvision
 segmentation-models-pytorch
-Pillow
 matplotlib
 tqdm
 lpips

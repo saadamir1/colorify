@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "colorify"
+version = "2.0.0"
+description = "Grayscale-to-color baselines with PSNR and SSIM eval."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Saad Amir" }]
+dependencies = [
+  "numpy>=1.26",
+  "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dnn = ["opencv-python-headless>=4.8"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+colorify = "colorify.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
