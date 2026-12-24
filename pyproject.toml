@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "colorify"
 version = "2.1.0"
-description = "Lab U-Net colorization with Zhang DNN, PSNR, and SSIM eval."
+description = "Lab ResNet U-Net colorization with Zhang DNN, PSNR, and SSIM eval."
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [{ name = "Saad Amir" }]
@@ -17,6 +17,7 @@ dependencies = [
 
 [project.optional-dependencies]
 train = ["torch>=2.2", "torchvision>=0.17", "datasets>=2.19"]
+demo = ["flask>=3.0"]
 dev = ["pytest>=8.0"]
 
 [project.scripts]

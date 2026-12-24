@@ -4,9 +4,33 @@ Grayscale-to-color image translation.
 
 Last year: Kaggle notebooks for U-Net, ResNet-34, and Pix2Pix.
 
-This upgrade keeps those notebooks and adds a runnable Lab pipeline: a COCO-trained U-Net that classifies ab color bins, plus the Zhang 2016 colorizer at runtime.
+This upgrade keeps those notebooks and adds a runnable Lab pipeline: an ImageNet ResNet-18 U-Net that classifies ab color bins, a local Flask demo, and the Zhang 2016 colorizer as a published baseline.
 
 Notebook scores and the new measured runs are different. They are not mixed.
+
+## Why this shape
+
+A colorization repo is judged on photos, a baseline, and metrics that can fail. This keeps last year's U-Net idea, then trains a stronger Lab classifier on a filtered COCO subset.
+
+Kept: Lab color space, ab-bin classification, rare-color weights, annealed-mean decode, pretrained ResNet encoder, Zhang 2016 as a baseline.
+
+Set aside: ImageNet-scale training, Zhang fine-tune, GAN colorizers, and hosted demos. Those would be a new project, not a small upgrade of this one.
+
+## Samples
+
+Public photos. Left to right: gray input, trained U-Net, original color.
+
+Eiffel:
+
+![Eiffel gray](docs/samples/eiffel-gray.jpg)
+![Eiffel U-Net](docs/samples/eiffel-unet.jpg)
+![Eiffel original](docs/samples/eiffel-color.jpg)
+
+Sunflower, where petals still under-color:
+
+![Sunflower gray](docs/samples/sunflower-gray.jpg)
+![Sunflower U-Net](docs/samples/sunflower-unet.jpg)
+![Sunflower original](docs/samples/sunflower-color.jpg)
 
 ## Notebook results
 
@@ -29,25 +53,26 @@ Public photos, n=4:
 | Method | PSNR | SSIM |
 |---|---|---|
 | Gray-copy | 15.6107 | 0.7396 |
-| Lab U-Net, ab bins | 15.4388 | 0.7290 |
+| ResNet-18 Lab U-Net | 18.4955 | 0.8395 |
 | Zhang 2016 DNN | 21.7984 | 0.9352 |
 
-COCO val holdout, n=200, after 1,600 train images:
+COCO val holdout, n=200. Train used 8,000 filtered COCO train images, not this val split:
 
 | Method | PSNR | SSIM |
 |---|---|---|
 | Gray-copy | 25.9680 | 0.9445 |
-| Lab U-Net, ab bins | 21.4635 | 0.9280 |
+| ResNet-18 Lab U-Net | 20.4816 | 0.9085 |
 | Zhang 2016 DNN | 22.4934 | 0.9327 |
 
-Zhang is the colorizer to run. The trained U-Net still under-colors many photos. Gray-copy stays the luminance floor.
+The trained U-Net now colors many scenes, including sky and grass. Zhang is still ahead. Some vivid objects stay wrong: sunflower petals, cut orange flesh, cheese. Gray-copy stays the luminance floor.
 
 ## What it does
 
 1. Keep the original training notebooks.
-2. Train a Lab U-Net on a COCO subset. The head classifies 16x16 ab bins, with rare-color weights.
-3. Colorize with the U-Net or with Zhang 2016 through OpenCV.
+2. Train a ResNet-18 Lab U-Net on a filtered COCO subset. The head classifies 16x16 ab bins, with rare-color weights.
+3. Colorize with the trained U-Net or with Zhang 2016 through OpenCV.
 4. Score gray-copy, U-Net, and Zhang with PSNR and SSIM.
+5. Serve a local Flask demo.
 
 ## Run
 
@@ -57,24 +82,28 @@ cd colorify
 pip install -r requirements.txt
 $env:PYTHONPATH = "src"
 python -m colorify.cli seed
-python -m colorify.cli train --epochs 12 --train-n 1600
+python -m colorify.cli train --epochs 16 --train-n 8000 --size 160
 python -m colorify.cli eval --coco-n 200
-python -m colorify.cli colorize data/public/gray/oranges.jpg --method zhang
+python -m colorify.cli colorize data/public/gray/eiffel.jpg --method unet
+python app.py
 pytest -q
 ```
 
+Open `http://localhost:5001`.
+
 Zhang weights download on first use into `models/zhang/` and are not stored in git. OpenCV 4.x is required for the Caffe colorizer. OpenCV 5 removed that importer.
 
-U-Net weights: `models/lab_unet.pt`.
+U-Net weights: `models/lab_unet.pt`. Train writes COCO images under `data/raw/`. Those folders are not stored in git.
 
 Kaggle path used in the notebooks: `/kaggle/input/genai-colorify-dataset-version-1/`. For a local notebook run, point the dataloader at your own `gray/` and `color/` folders.
 
 ## Limits
 
-- The trained U-Net is weaker than Zhang on these photos.
+- The trained U-Net is still weaker than Zhang on these photos.
+- Some saturated objects under-color or take the wrong hue.
 - Gray-copy can beat both models on PSNR.
 - COCO images and Zhang caffemodel are not bundled.
-- No hosted demo.
+- Flask demo is local only.
 - Public eval photos: [`data/public/SOURCES.md`](data/public/SOURCES.md).
 
 ## License

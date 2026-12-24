@@ -1,60 +1,95 @@
 {
   "weights": "D:\\MYAPPS\\uni-portfolio\\colorify\\models\\lab_unet.pt",
   "device": "cuda",
-  "n_train": 1600,
-  "epochs": 12,
-  "size": 128,
+  "arch": "resnet18_unet",
+  "n_train": 8000,
+  "epochs": 16,
+  "size": 160,
+  "freeze_epochs": 2,
   "history": [
     {
       "epoch": 1,
-      "ce": 5.2658
+      "ce": 4.3764,
+      "encoder_frozen": true
     },
     {
       "epoch": 2,
-      "ce": 4.8607
+      "ce": 3.7007,
+      "encoder_frozen": true
     },
     {
       "epoch": 3,
-      "ce": 4.5576
+      "ce": 3.5687,
+      "encoder_frozen": false
     },
     {
       "epoch": 4,
-      "ce": 4.3293
+      "ce": 3.4775,
+      "encoder_frozen": false
     },
     {
       "epoch": 5,
-      "ce": 4.183
+      "ce": 3.4086,
+      "encoder_frozen": false
     },
     {
       "epoch": 6,
-      "ce": 4.0956
+      "ce": 3.3468,
+      "encoder_frozen": false
     },
     {
       "epoch": 7,
-      "ce": 4.0338
+      "ce": 3.2952,
+      "encoder_frozen": false
     },
     {
       "epoch": 8,
-      "ce": 3.9802
+      "ce": 3.2333,
+      "encoder_frozen": false
     },
     {
       "epoch": 9,
-      "ce": 3.9594
+      "ce": 3.1867,
+      "encoder_frozen": false
     },
     {
       "epoch": 10,
-      "ce": 3.9126
+      "ce": 3.1266,
+      "encoder_frozen": false
     },
     {
       "epoch": 11,
-      "ce": 3.9066
+      "ce": 3.069,
+      "encoder_frozen": false
     },
     {
       "epoch": 12,
-      "ce": 3.86
+      "ce": 3.0248,
+      "encoder_frozen": false
+    },
+    {
+      "epoch": 13,
+      "ce": 2.9757,
+      "encoder_frozen": false
+    },
+    {
+      "epoch": 14,
+      "ce": 2.9305,
+      "encoder_frozen": false
+    },
+    {
+      "epoch": 15,
+      "ce": 2.8906,
+      "encoder_frozen": false
+    },
+    {
+      "epoch": 16,
+      "ce": 2.8373,
+      "encoder_frozen": false
     }
   ],
-  "source": "COCO val2017 subset, Lab U-Net classifying ab bins from L",
+  "source": "Filtered COCO 2017 train subset, ImageNet ResNet-18 U-Net classifying ab bins from L",
   "decode": "annealed mean over 16x16 ab bins",
-  "class_weights": "inverse sqrt frequency so rare colors are not ignored"
+  "class_weights": "sqrt inverse frequency so rare colors are not ignored",
+  "pretrained_encoder": "ImageNet ResNet-18, frozen for the first epochs then unfrozen"
 }

@@ -4,3 +4,4 @@
 2. 22 Dec 2026 — Dummy `<your-username>` clone URL removed.
 3. 23 Dec 2026 — Metrics CLI + public photo baseline. PSNR 15.6107, SSIM 0.7396, n=4.
 4. 23 Dec 2026 — Lab U-Net + Zhang DNN. Public Zhang PSNR 21.7984 / SSIM 0.9352. U-Net still under-colors.
+5. 24 Dec 2026 — ResNet-18 Lab U-Net, 8,000 COCO train images. Public SSIM 0.8395. Flask demo added.

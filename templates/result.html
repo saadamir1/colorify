@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colorify result</title>
+    <style>
+        :root {
+            --bg: #0f1419;
+            --card: #1a222c;
+            --text: #e8eef4;
+            --muted: #9aabbb;
+            --line: #2b3846;
+            --accent: #3d8bfd;
+        }
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 28px 20px 40px;
+        }
+        h1 { font-size: 1.6rem; margin: 0 0 8px; }
+        p { color: var(--muted); }
+        .image-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 24px 0;
+        }
+        .image-box {
+            background: var(--card);
+            border: 1px solid var(--line);
+            padding: 12px;
+            border-radius: 10px;
+        }
+        img {
+            width: 280px;
+            height: 280px;
+            object-fit: contain;
+            background: #0b1015;
+        }
+        a.back-link {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 9px 14px;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+        footer { margin-top: 28px; font-size: 12px; color: var(--muted); }
+    </style>
+</head>
+<body>
+    <h1>Colorize result</h1>
+    <p>Source: <strong>{{ source }}</strong> · Method: <strong>{{ method }}</strong></p>
+    <div class="image-container">
+        <div class="image-box">
+            <h2>Input</h2>
+            <img src="{{ original_img }}" alt="Grayscale input">
+        </div>
+        <div class="image-box">
+            <h2>Colorized</h2>
+            <img src="{{ generated_img }}" alt="Colorized output">
+        </div>
+    </div>
+    <a href="/" class="back-link">Colorize another</a>
+    <footer>Saad Amir · Lab colorization demo</footer>
+</body>
+</html>

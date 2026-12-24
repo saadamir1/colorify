@@ -51,7 +51,9 @@ def evaluate(use_coco: bool = True, coco_n: int = 200, use_zhang: bool = True, t
     }
     if WEIGHTS_PATH.exists():
         model = load_unet()
-        methods["lab_unet"] = _score_method("Lab U-Net trained on COCO", public, lambda path: colorize_unet(path, model))
+        methods["lab_unet"] = _score_method(
+            "ResNet-18 Lab U-Net trained on COCO", public, lambda path: colorize_unet(path, model)
+        )
     if use_zhang:
         try:
             methods["zhang_dnn"] = _score_method("Zhang 2016 colorizer via OpenCV DNN", public, colorize_zhang)
@@ -69,7 +71,7 @@ def evaluate(use_coco: bool = True, coco_n: int = 200, use_zhang: bool = True, t
             if WEIGHTS_PATH.exists():
                 model = load_unet()
                 coco_methods["lab_unet"] = _score_method(
-                    "Lab U-Net", coco_paths, lambda path: colorize_unet(path, model)
+                    "ResNet-18 Lab U-Net", coco_paths, lambda path: colorize_unet(path, model)
                 )
             if use_zhang and "error" not in methods.get("zhang_dnn", {}):
                 coco_methods["zhang_dnn"] = _score_method("Zhang DNN", coco_paths, colorize_zhang)
@@ -117,10 +119,11 @@ def main(argv: list[str] | None = None) -> int:
     pair = sub.add_parser("score", help="Score a prediction against a color reference")
     pair.add_argument("pred")
     pair.add_argument("target")
-    tr = sub.add_parser("train", help="Train the Lab U-Net on a COCO subset")
-    tr.add_argument("--epochs", type=int, default=8)
-    tr.add_argument("--batch-size", type=int, default=16)
-    tr.add_argument("--train-n", type=int, default=1600)
+    tr = sub.add_parser("train", help="Train the Lab ResNet U-Net on a COCO subset")
+    tr.add_argument("--epochs", type=int, default=16)
+    tr.add_argument("--batch-size", type=int, default=8)
+    tr.add_argument("--train-n", type=int, default=8000)
+    tr.add_argument("--size", type=int, default=160)
     args = parser.parse_args(argv)
 
     if args.cmd == "seed":
@@ -139,7 +142,17 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(score_pair(load_rgb(args.pred), load_rgb(args.target)), indent=2))
         return 0
     if args.cmd == "train":
-        print(json.dumps(train_unet(epochs=args.epochs, batch_size=args.batch_size, train_n=args.train_n), indent=2))
+        print(
+            json.dumps(
+                train_unet(
+                    epochs=args.epochs,
+                    batch_size=args.batch_size,
+                    train_n=args.train_n,
+                    size=args.size,
+                ),
+                indent=2,
+            )
+        )
         return 0
     return 1
 
