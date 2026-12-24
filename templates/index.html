@@ -4,36 +4,82 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Colorify</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0b0d10;
-      --card: #14181e;
-      --text: #eef3f7;
-      --muted: #93a1b0;
-      --line: #2a333d;
-      --accent: #7eb6ff;
+      --bg: #16110e;
+      --card: #221b16;
+      --text: #f6efe6;
+      --muted: #cbbba8;
+      --line: #3d3229;
+      --coral: #ff7a59;
+      --coral-ink: #1a100c;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); }
-    main { max-width: 880px; margin: 0 auto; padding: 36px 20px 56px; }
-    .eyebrow { color: var(--muted); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 8px; }
-    h1 { font-size: 1.85rem; font-weight: 620; margin: 0 0 8px; }
+    body {
+      margin: 0;
+      font-family: Outfit, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(255, 122, 89, 0.16), transparent 32%),
+        var(--bg);
+      color: var(--text);
+    }
+    .swatches { display: flex; height: 8px; }
+    .swatches span { flex: 1; }
+    main { max-width: 860px; margin: 0 auto; padding: 34px 20px 56px; }
+    .eyebrow { color: var(--coral); font-size: 0.76rem; letter-spacing: 0.16em; text-transform: uppercase; margin: 0 0 8px; font-weight: 700; }
+    h1 { font-family: Fraunces, Georgia, serif; font-size: 2.4rem; font-weight: 700; margin: 0 0 8px; }
     .lead { color: var(--muted); margin: 0 0 22px; line-height: 1.5; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+    }
     label { display: block; margin: 12px 0 6px; color: var(--muted); }
     input[type="file"], input[type="range"] { width: 100%; }
-    input[type="file"] { color: var(--text); background: #0b0d10; border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
-    button, .chip {
-      background: var(--accent); color: #081018; border: 0; border-radius: 12px;
-      padding: 11px 16px; font: inherit; font-weight: 650; cursor: pointer; margin-top: 16px;
+    input[type="file"] {
+      color: var(--text);
+      background: #120e0b;
+      border: 1px dashed #6a5646;
+      border-radius: 14px;
+      padding: 18px 12px;
     }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .chip { background: transparent; color: var(--text); border: 1px solid var(--line); text-decoration: none; font-weight: 500; margin: 0; padding: 8px 12px; }
+    input[type="range"] { accent-color: var(--coral); }
+    button, .chip { font: inherit; cursor: pointer; }
+    button {
+      background: var(--coral);
+      color: var(--coral-ink);
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-weight: 700;
+      margin-top: 16px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .chip {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 13px;
+    }
     footer { margin-top: 28px; color: var(--muted); font-size: 0.8rem; }
   </style>
 </head>
 <body>
+  <div class="swatches" aria-hidden="true">
+    <span style="background:#ff7a59"></span>
+    <span style="background:#f2c14e"></span>
+    <span style="background:#7dce82"></span>
+    <span style="background:#5aa7d6"></span>
+    <span style="background:#c084fc"></span>
+  </div>
   <main>
     <p class="eyebrow">Local demo · Lab colorization</p>
     <h1>Colorify</h1>

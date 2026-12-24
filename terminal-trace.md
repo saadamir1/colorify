@@ -39,3 +39,8 @@
 - `colorize_unet` now accepts temperature.
 - No retrain. Scores unchanged.
 - `pytest -q`: 8 passed.
+
+## 24 Dec 2026 — photo lab UI
+
+- Restyled `templates/index.html` and `templates/result.html` as a warm photo lab.
+- Flask `debug=False`, so restart port 5001 after the template change.
