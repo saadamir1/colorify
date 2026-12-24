@@ -72,7 +72,7 @@ The trained U-Net now colors many scenes, including sky and grass. Zhang is stil
 2. Train a ResNet-18 Lab U-Net on a filtered COCO subset. The head classifies 16x16 ab bins, with rare-color weights.
 3. Colorize with the trained U-Net or with Zhang 2016 through OpenCV.
 4. Score gray-copy, U-Net, and Zhang with PSNR and SSIM.
-5. Serve a local Flask demo.
+5. Serve a local Flask demo that compares gray input, the trained U-Net, and Zhang. A temperature slider changes U-Net color strength.
 
 ## Run
 
@@ -89,7 +89,7 @@ python app.py
 pytest -q
 ```
 
-Open `http://localhost:5001`.
+Open `http://localhost:5001`. The result page shows gray input, the trained U-Net, and Zhang when those weights are present. Lower temperature is stronger color.
 
 Zhang weights download on first use into `models/zhang/` and are not stored in git. OpenCV 4.x is required for the Caffe colorizer. OpenCV 5 removed that importer.
 

@@ -1,91 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Colorify</title>
-    <style>
-        :root {
-            color-scheme: dark;
-            --bg: #0f1419;
-            --card: #1a222c;
-            --text: #e8eef4;
-            --muted: #9aabbb;
-            --line: #2b3846;
-            --accent: #3d8bfd;
-        }
-        body {
-            font-family: "Segoe UI", sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            max-width: 860px;
-            margin: 0 auto;
-            padding: 28px 20px 40px;
-        }
-        h1 { font-size: 1.6rem; margin: 0 0 8px; }
-        p { color: var(--muted); line-height: 1.45; }
-        .card {
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            padding: 18px;
-            margin-top: 18px;
-        }
-        label { display: block; margin: 10px 0 6px; color: var(--muted); }
-        select, input[type="file"] {
-            color: var(--text);
-            background: #0b1015;
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            padding: 8px;
-        }
-        select { min-width: 240px; }
-        button, input[type="submit"], a.sample {
-            background: var(--accent);
-            color: white;
-            padding: 9px 14px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            margin-top: 10px;
-            text-decoration: none;
-            display: inline-block;
-        }
-        .samples { display: flex; flex-wrap: wrap; gap: 8px; }
-        a.sample { background: transparent; border: 1px solid var(--line); color: var(--text); }
-        footer { margin-top: 28px; font-size: 12px; color: var(--muted); }
-        .note { font-size: 0.92rem; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colorify</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0d10;
+      --card: #14181e;
+      --text: #eef3f7;
+      --muted: #93a1b0;
+      --line: #2a333d;
+      --accent: #7eb6ff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    main { max-width: 880px; margin: 0 auto; padding: 36px 20px 56px; }
+    .eyebrow { color: var(--muted); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 8px; }
+    h1 { font-size: 1.85rem; font-weight: 620; margin: 0 0 8px; }
+    .lead { color: var(--muted); margin: 0 0 22px; line-height: 1.5; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+    label { display: block; margin: 12px 0 6px; color: var(--muted); }
+    input[type="file"], input[type="range"] { width: 100%; }
+    input[type="file"] { color: var(--text); background: #0b0d10; border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+    button, .chip {
+      background: var(--accent); color: #081018; border: 0; border-radius: 12px;
+      padding: 11px 16px; font: inherit; font-weight: 650; cursor: pointer; margin-top: 16px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .chip { background: transparent; color: var(--text); border: 1px solid var(--line); text-decoration: none; font-weight: 500; margin: 0; padding: 8px 12px; }
+    footer { margin-top: 28px; color: var(--muted); font-size: 0.8rem; }
+  </style>
 </head>
 <body>
+  <main>
+    <p class="eyebrow">Local demo · Lab colorization</p>
     <h1>Colorify</h1>
-    <p>Upload a photo. The demo keeps the original lightness and predicts color with the trained Lab model.</p>
-    <p class="note">Zhang 2016 is a published baseline, not a model trained in this repo. Some vivid objects still under-color.</p>
-
+    <p class="lead">Upload a photo. The result keeps the original lightness and compares the trained U-Net with the Zhang 2016 baseline.</p>
     <div class="card">
-        <form action="/upload" method="post" enctype="multipart/form-data">
-            <label for="file">Photo</label>
-            <input id="file" type="file" name="file" accept=".jpg,.jpeg,.png">
-            <label for="method">Method</label>
-            <select id="method" name="method">
-                <option value="unet">Trained ResNet U-Net</option>
-                {% if zhang_ready %}
-                <option value="zhang">Zhang 2016 baseline</option>
-                {% endif %}
-            </select>
-            <br>
-            <input type="submit" value="Colorize">
-        </form>
+      <form action="/upload" method="post" enctype="multipart/form-data">
+        <label for="file">Photo</label>
+        <input id="file" type="file" name="file" accept=".jpg,.jpeg,.png" required>
+        <label for="temperature">Color strength <span id="temp-val">0.18</span></label>
+        <input id="temperature" type="range" name="temperature" min="0.08" max="0.50" step="0.02" value="0.18">
+        <button type="submit">Colorize</button>
+      </form>
     </div>
-
-    <div class="card">
-        <p>Public samples</p>
-        <div class="samples">
-            {% for name in samples %}
-            <a class="sample" href="/sample/{{ name }}">{{ name }}</a>
-            {% endfor %}
-        </div>
+    <div class="chips">
+      {% for name in samples %}
+      <a class="chip" href="/sample/{{ name }}">{{ name }}</a>
+      {% endfor %}
     </div>
-    <footer>Saad Amir · local Flask demo</footer>
+    <footer>Saad Amir · trained ResNet U-Net · Zhang is a published baseline</footer>
+  </main>
+  <script>
+    const slider = document.getElementById("temperature");
+    const label = document.getElementById("temp-val");
+    slider.addEventListener("input", () => { label.textContent = slider.value; });
+  </script>
 </body>
 </html>

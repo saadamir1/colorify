@@ -43,6 +43,25 @@ def test_resnet_unet_forward_shape():
     assert logits.shape == (1, 256, 64, 64)
 
 
+def test_demo_temp_clamps():
+    from app import parse_temp
+
+    assert parse_temp("0.18") == 0.18
+    assert parse_temp("0.01") == 0.08
+    assert parse_temp("9") == 0.50
+    assert parse_temp("bad") == 0.18
+
+
+def test_home_page_loads():
+    from app import app
+
+    client = app.test_client()
+    response = client.get("/")
+    assert response.status_code == 200
+    assert b"Colorify" in response.data
+    assert b"temperature" in response.data
+
+
 def test_decode_temp_default_is_runtime():
     import torch
 

@@ -1,72 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Colorify result</title>
-    <style>
-        :root {
-            --bg: #0f1419;
-            --card: #1a222c;
-            --text: #e8eef4;
-            --muted: #9aabbb;
-            --line: #2b3846;
-            --accent: #3d8bfd;
-        }
-        body {
-            font-family: "Segoe UI", sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            max-width: 860px;
-            margin: 0 auto;
-            padding: 28px 20px 40px;
-        }
-        h1 { font-size: 1.6rem; margin: 0 0 8px; }
-        p { color: var(--muted); }
-        .image-container {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 16px;
-            margin: 24px 0;
-        }
-        .image-box {
-            background: var(--card);
-            border: 1px solid var(--line);
-            padding: 12px;
-            border-radius: 10px;
-        }
-        img {
-            width: 280px;
-            height: 280px;
-            object-fit: contain;
-            background: #0b1015;
-        }
-        a.back-link {
-            display: inline-block;
-            background: var(--accent);
-            color: white;
-            padding: 9px 14px;
-            text-decoration: none;
-            border-radius: 8px;
-        }
-        footer { margin-top: 28px; font-size: 12px; color: var(--muted); }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colorify result</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0d10;
+      --card: #14181e;
+      --text: #eef3f7;
+      --muted: #93a1b0;
+      --line: #2a333d;
+      --accent: #7eb6ff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    main { max-width: 1080px; margin: 0 auto; padding: 36px 20px 56px; }
+    h1 { font-size: 1.7rem; margin: 0 0 8px; }
+    .meta { color: var(--muted); margin: 0 0 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+    h2 { font-size: 0.92rem; margin: 0 0 10px; color: var(--muted); font-weight: 600; }
+    img { width: 100%; height: 280px; object-fit: contain; background: #080a0c; border-radius: 10px; }
+    .actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+    a { color: #081018; background: var(--accent); text-decoration: none; border-radius: 12px; padding: 10px 14px; font-weight: 650; }
+    a.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+    footer { margin-top: 28px; color: var(--muted); font-size: 0.8rem; }
+  </style>
 </head>
 <body>
+  <main>
     <h1>Colorize result</h1>
-    <p>Source: <strong>{{ source }}</strong> · Method: <strong>{{ method }}</strong></p>
-    <div class="image-container">
-        <div class="image-box">
-            <h2>Input</h2>
-            <img src="{{ original_img }}" alt="Grayscale input">
-        </div>
-        <div class="image-box">
-            <h2>Colorized</h2>
-            <img src="{{ generated_img }}" alt="Colorized output">
-        </div>
+    <p class="meta">{{ source }} · U-Net temperature {{ temperature }}</p>
+    <div class="grid">
+      <section class="card"><h2>Input</h2><img src="{{ gray_img }}" alt="Grayscale input"></section>
+      <section class="card"><h2>Trained U-Net</h2><img src="{{ unet_img }}" alt="U-Net colorization"></section>
+      {% if zhang_img %}
+      <section class="card"><h2>Zhang 2016</h2><img src="{{ zhang_img }}" alt="Zhang baseline"></section>
+      {% endif %}
     </div>
-    <a href="/" class="back-link">Colorize another</a>
-    <footer>Saad Amir · Lab colorization demo</footer>
+    <div class="actions">
+      <a href="/">Colorize another</a>
+      <a class="ghost" download="colorify-unet.jpg" href="{{ unet_img }}">Download U-Net</a>
+    </div>
+    <footer>Saad Amir · lower temperature is stronger color</footer>
+  </main>
 </body>
 </html>

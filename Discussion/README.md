@@ -21,3 +21,5 @@
 - COCO holdout U-Net SSIM is 0.9085. Gray-copy still wins that PSNR floor.
 - Sunflower petals and some food colors still fail. Keep that visible.
 - Added a local Flask demo and sample strip so the repo is not CLI-only.
+- Demo now compares gray | trained U-Net | Zhang, with a temperature slider and download.
+- Zhang stays the published baseline. No Zhang fine-tune. Scores unchanged.

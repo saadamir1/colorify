@@ -48,16 +48,38 @@ def zhang_ready() -> bool:
     return weights.exists() and weights.stat().st_size > 1_000_000
 
 
-def colorize_image(image: Image.Image, method: str) -> Image.Image:
+def parse_temp(raw: str | None) -> float:
+    try:
+        value = float(raw) if raw is not None else 0.18
+    except ValueError:
+        value = 0.18
+    return min(0.50, max(0.08, value))
+
+
+def colorize_paths(image: Image.Image, temperature: float) -> dict[str, Image.Image]:
     tmp = Path(app.root_path) / "outputs" / "_demo_input.jpg"
     tmp.parent.mkdir(parents=True, exist_ok=True)
     gray = to_gray_rgb(image)
     gray.save(tmp, quality=95)
-    if method == "zhang":
-        pred = colorize_zhang(tmp)
-    else:
-        pred = colorize_unet(tmp, unet())
-    return Image.fromarray(pred.astype("uint8"), mode="RGB")
+    out = {
+        "gray": gray,
+        "unet": Image.fromarray(colorize_unet(tmp, unet(), temperature=temperature).astype("uint8"), mode="RGB"),
+    }
+    if zhang_ready():
+        out["zhang"] = Image.fromarray(colorize_zhang(tmp).astype("uint8"), mode="RGB")
+    return out
+
+
+def result_page(image: Image.Image, source: str, temperature: float):
+    colored = colorize_paths(image, temperature)
+    return render_template(
+        "result.html",
+        source=source,
+        temperature=temperature,
+        gray_img=image_to_base64(colored["gray"]),
+        unet_img=image_to_base64(colored["unet"]),
+        zhang_img=image_to_base64(colored["zhang"]) if "zhang" in colored else None,
+    )
 
 
 @app.route("/")
@@ -76,19 +98,8 @@ def sample(name: str):
     if name not in SAMPLES:
         return redirect("/")
     ensure_public()
-    path = GRAY_DIR / name
-    method = request.args.get("method", "unet")
-    if method == "zhang" and not zhang_ready():
-        method = "unet"
-    original = Image.open(path)
-    colorized = colorize_image(original, method)
-    return render_template(
-        "result.html",
-        original_img=image_to_base64(to_gray_rgb(original)),
-        generated_img=image_to_base64(colorized),
-        method=method,
-        source=name,
-    )
+    temperature = parse_temp(request.args.get("temperature"))
+    return result_page(Image.open(GRAY_DIR / name), name, temperature)
 
 
 @app.route("/upload", methods=["POST"])
@@ -98,18 +109,9 @@ def upload_image():
     uploaded = request.files["file"]
     if not allowed(uploaded.filename):
         return redirect("/")
-    method = request.form.get("method", "unet")
-    if method == "zhang" and not zhang_ready():
-        method = "unet"
+    temperature = parse_temp(request.form.get("temperature"))
     original = Image.open(uploaded.stream).convert("RGB")
-    colorized = colorize_image(original, method)
-    return render_template(
-        "result.html",
-        original_img=image_to_base64(to_gray_rgb(original)),
-        generated_img=image_to_base64(colorized),
-        method=method,
-        source=uploaded.filename,
-    )
+    return result_page(original, uploaded.filename, temperature)
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "colorify"
-version = "2.1.0"
+version = "2.2.0"
 description = "Lab ResNet U-Net colorization with Zhang DNN, PSNR, and SSIM eval."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -28,4 +28,4 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = [".", "src"]

@@ -32,3 +32,10 @@
 - COCO holdout n=200: gray 25.968 / 0.9445, U-Net 20.4816 / 0.9085, Zhang 22.4934 / 0.9327.
 - Flask demo: `python app.py` on port 5001.
 - `pytest -q`: 6 passed.
+
+## 24 Dec 2026 — compare UI
+
+- Result page: gray | U-Net | Zhang. Temperature slider. Download.
+- `colorize_unet` now accepts temperature.
+- No retrain. Scores unchanged.
+- `pytest -q`: 8 passed.

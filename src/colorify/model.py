@@ -184,7 +184,12 @@ def load_unet(weights: Path | None = None, map_location=None) -> nn.Module:
     return model
 
 
-def colorize_unet(path, model: nn.Module | None = None, size: int | None = None) -> np.ndarray:
+def colorize_unet(
+    path,
+    model: nn.Module | None = None,
+    size: int | None = None,
+    temperature: float | None = None,
+) -> np.ndarray:
     net = model or load_unet()
     original = Image.open(path).convert("RGB")
     if size is not None:
@@ -200,7 +205,7 @@ def colorize_unet(path, model: nn.Module | None = None, size: int | None = None)
     lightness_01 = torch.from_numpy(lab[:, :, 0] / 100.0)[None, None, :, :].float()
     encoded = net.encode_lightness(lightness_01).to(next(net.parameters()).device)
     with torch.no_grad():
-        ab = decode_ab(net(encoded)).cpu().squeeze(0).numpy()
+        ab = decode_ab(net(encoded), temperature=temperature).cpu().squeeze(0).numpy()
     out_lab = np.zeros_like(lab)
     out_lab[:, :, 0] = lab[:, :, 0]
     out_lab[:, :, 1] = ab[0]
